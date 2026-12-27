@@ -15,228 +15,1522 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We resolve OpenPhysics Commons problem PC-7377 in every dimension $d \ge 1$ and for every finite sleep rate $\lambda > 0$: for any bounded open set $A \subset \mathbb{R}^d$ with $|\partial A| = 0$, the terminal sleeper field $S_L$ from one active particle per mesh site in $A \cap L^{-1}\mathbb{Z}^d$ converges weakly in probability (and in $L^2$ against every bounded continuous test function, including cell-extended fields) to $\rho \mathbf{1}_{\Omega}\,dx$, where $\rho = \zeta_c(d,\lambda) = \zeta_a(d,\lambda)$ is the common point-source density and $\Omega = \{u > 0\}$ is the unique finite-volume quadrature domain up to null sets. More generally, for any sequence of deterministic finite active inputs $\sigma_L \Rightarrow \sigma$, we prove uniform total-variation convergence of finite-window sleeper patterns on every compact subset $K$ of the strictly active Green-excess region $\mathcal{O}$, empirical pattern $L^2$-convergence on arbitrary growing deterministic site sets, and weak convergence for arbitrary finite-volume quadrature domains including critical plateaus. Parts~II--III include self-contained proofs of the killing-and-Poisson restoration comparison and the obstacle characterization of $\Omega$.
+We resolve OpenPhysics Commons problem PC-7377 in every dimension $d \ge 1$ and for every finite sleep rate $\lambda > 0$: for any bounded open set $A \subset \mathbb{R}^d$ with $|\partial A| = 0$, the terminal sleeper field $S_L$ from one active particle per mesh site in $A \cap L^{-1}\mathbb{Z}^d$ converges weakly in probability (and in $L^2$ against every bounded continuous test function, including cell-extended fields) to $\rho \mathbf{1}_{\Omega}\,dx$, where $\rho = \zeta_c(d,\lambda) = \zeta_a(d,\lambda)$ is identified self-containedly with the point-source aggregate density and $\Omega = \{u > 0\}$ is the unique finite-volume quadrature domain up to null sets. More generally, for any sequence of deterministic finite active inputs $\sigma_L \Rightarrow \sigma$, we prove uniform total-variation convergence of finite-window sleeper patterns on every compact subset $K$ of the strictly active Green-excess region $\mathcal{O}$, empirical pattern $L^2$-convergence on arbitrary growing deterministic site sets, weak convergence for finite-volume quadrature domains including critical plateaus, and the general finite-measure limit without a prior quadrature assumption. Parts~II--IV make the entire proof self-contained: Part~II proves the finite-graph algebra, killing-and-Poisson restoration comparison, wired limits/mixing, and general finite-measure extension; Part~III proves the local source-free sleeper bound, outer-boundary bound, inner-radius bound, shape containment, and point-source density identification in every dimension $d \ge 1$; Part~IV establishes the obstacle characterization of $\Omega$.
 \end{abstract}
+\tableofcontents
 \part{Interior Local Equilibrium and Quadrature Limit}
-
 Applies to PC-007377. The arguments use finite-graph comparisons from Issue \#9698 (PC-13977). They give single-window convergence in the entire strictly active region, even for singular input measures. The statements below concern all-active initial particles with no initial sleepers.
 
-Fix dimension \(d\ge1\), finite sleep rate \(\lambda>0\), and rate-one simple symmetric walks. Let \(\nu\) be the infinite-volume stationary sleeper law from wired cubes and \(\rho=\nu(\eta_0=1)=\zeta_c\in(0,1)\). The construction, mixing, and identification are in \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/9698}{Issue \#9698 (PC-13977)}, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/10225}{Issue \#10225 (PC-7379)} and \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/9749}{Issue \#9749 (PC-10345, Appendix)} §§1--4. We use another finite comparison from Supporting Local Comparison §1. Below we identify \(\rho\) with the point-source density as well.
+Fix dimension \(d\ge1\), finite sleep rate \(\lambda>0\), and rate-one simple symmetric walks. Let \(\nu\) be the infinite-volume stationary sleeper law from wired cubes and \(\rho=\nu(\eta_0=1)=\zeta_c\in(0,1)\). The finite-graph algebra, killing-and-Poisson restoration comparison, wired limits, mixing, and identification \(\rho = \zeta_c \in (0,1)\) are proved self-containedly in Supporting Restoration Supplement \S \S 1--6 (restating the finite algebra of \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/9698}{Issue \#9698 (PC-13977)} and the point-drive convergence of \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/9749}{Issue \#9749 (PC-10345)}). The identification of \(\rho\) with the point-source aggregate density \(\zeta_a\) in every dimension \(d\ge1\) is proved self-containedly in Supporting Point-Source Density Identification.
 
 \section{Statement}
 
 Let \(L\to\infty\) and take any finite deterministic input \(\xi_L\) of nonnegative integer counts on \(\mathbb Z^d\). Assume weak convergence of finite measures, including convergence of the total mass,
-\begin{equation*}
-        \sigma_L=L^{-d}\sum_x\xi_L(x)\delta_{x/L}
+\[
+\sigma_L=L^{-d}\sum_x\xi_L(x)\delta_{x/L}
                             \ \Longrightarrow\ \sigma .
-\end{equation*}
+\]
 Write \(S_L\) for the full-space terminal sleeper field. For a bounded smooth open set \(U\), use the Dirichlet Green kernel \(G_U\) of \(-\Delta/(2d)\), with the kernel extended by zero outside \(U\). Write \(e_U(y)=\int G_U(y,x)\,dx\), the expected exit time of Brownian motion with generator \(\Delta/(2d)\). Define the open set
-\begin{equation}
- {\cal O}=\bigcup_U\left\{y\in U:
+\[
+{\cal O}=\bigcup_U\left\{y\in U:
        \int G_U(y,x)\,d\sigma(x)>\rho e_U(y)\right\}.                \tag{1}
-\end{equation}
+\]
 The integral can be infinite. Openness follows from lower semicontinuity of the nonnegative Green kernel and continuity of \(e_U\) inside \(U\). We allow disconnected sets.
 
 \textbf{Local theorem.} For every compact \(K\subset{\cal O}\) and fixed finite window \(B\subset\mathbb Z^d\),
-\begin{equation}
- \sup_{w/L\in K}\left\|{\cal L}\big((S_L(w+z))_{z\in B}\big)
+\[
+\sup_{w/L\in K}\left\|{\cal L}\big((S_L(w+z))_{z\in B}\big)
                                      -\nu_B\right\|_{\rm TV}\to0.  \tag{2}
-\end{equation}
+\]
 The supremum of an empty family here is zero. For any deterministic sets \(I_L\) of distinct sites with \(I_L/L\subset K\) and \(|I_L|\to\infty\), the empirical frequency of each pattern on \(w+B\), \(w\in I_L\), converges in \(L^2\) to its \(\nu\) probability. There is no condition on the boundary or shape of \(I_L\).
 
 \textbf{Macroscopic theorem.} If \(D\) is open, \(|D\setminus{\cal O}|=0\) and \(\rho|D|=\sigma(\mathbb R^d)<\infty\), then
-\begin{equation}
-        L^{-d}\sum_x S_L(x)\delta_{x/L}
+\[
+L^{-d}\sum_x S_L(x)\delta_{x/L}
                  \ \Longrightarrow\ \rho\,\mathbf1_D\,dx           \tag{3}
-\end{equation}
+\]
 in probability. The integral against each bounded continuous function converges in \(L^2\), also for the field extended over cells of side \(1/L\).
 
-In particular, take \(\xi_L(x)=\mathbf1_A(x/L)\) with \(A\) bounded open and \(|\partial A|=0\). Then \(D=\Omega=\{u>0\}\) for the obstacle solution \(u\) in Supporting Obstacle Analysis, the unique finite-volume quadrature domain up to null sets. Here \(\Omega\subset{\cal O}\) pointwise. This answers the weak limit in PC-007377, under its finite-mass interpretation. For assertions at a specified moving site we use the positive set of the obstacle. Choosing an arbitrary open representative of the same volume class can add a point of zero obstacle height, as Supporting Obstacle Analysis §6 illustrates.
+In particular, take \(\xi_L(x)=\mathbf1_A(x/L)\) with \(A\) bounded open and \(|\partial A|=0\). Then \(D=\Omega=\{u>0\}\) for the obstacle solution \(u\) in Supporting Obstacle Analysis, the unique finite-volume quadrature domain up to null sets. Here \(\Omega\subset{\cal O}\) pointwise. This answers the weak limit in PC-007377, under its finite-mass interpretation. For assertions at a specified moving site we use the positive set of the obstacle. Choosing an arbitrary open representative of the same volume class can add a point of zero obstacle height, as Supporting Obstacle Analysis \S 6 illustrates.
 
 \section{One killed Green comparison at a moving target}
 
 It suffices to consider \(w=w_L\), \(w/L\to y\in{\cal O}\). Fix one smooth \(U\) witnessing (1) at \(y\). Put \(V_L=\{x:x/L\in U\}\). Kill the simple random walk on first exit from \(V_L\). Denote by \(g_L(v,w)\) its expected number of visits to \(w\) starting from \(v\), including time zero. Set it to zero outside the domain. The following bounds have the normalization needed here:
-\begin{align*}
+\[
+\begin{aligned}
  \sup_v g_L(v,w)&=g_L(w,w)\le C_U L,\\
  L^{-2}\sum_v g_L(v,w)&\longrightarrow e_U(y),\\
  \liminf L^{-2}\sum_v \xi_L(v) g_L(v,w)
-                     &\ge \int G_U(y,x)\,d\sigma(x).              \tag{4}
-\end{align*}
+                     &\ge \int G_U(y,x)\,d\sigma(x).              
+ \end{aligned} \tag{4}
+\]
 The first bound follows by the first hit decomposition and projecting onto one coordinate in an enclosing interval of length \(O(L)\). Its one-dimensional Green diagonal is \(O(L)\) by gambler's ruin, with factor \(d\) for holds. Symmetry identifies the second sum with the expected exit time from \(w\). The invariance principle gives convergence of the rescaled exit time since a smooth boundary is regular for the exterior. For uniform integrability, the first coordinate gives a uniform mean exit bound \(C L^2\) from every starting point. Applying the Markov property at intervals of length \(\lceil2CL^2\rceil\) gives a geometric tail.
 
 For the third bound we need a lower estimate allowing atoms and arbitrarily concentrated approximations. Make the walk lazy by holding with probability \(1/2\). Its killed Green function is \(2g_L\). Fix \(t>0\), \(v_L/L\to x\in U\), and let \(m=\lfloor tL^2\rfloor\). For its killed transition matrix \(P_{L,\mathrm{lazy}}\),
-\begin{equation*}
- \liminf L^d P_{L,\mathrm{lazy}}^m(v_L,w_L)
+\[
+\liminf L^d P_{L,\mathrm{lazy}}^m(v_L,w_L)
                         \ge p^U_t(x,y)
-\end{equation*}
+\]
 where \(p^U\) is the killed heat kernel with generator \(\Delta/(4d)\). Indeed the free lattice probabilities have the corresponding pointwise local limit, and conditional on the two endpoints the interpolated paths converge to the Brownian bridge. To see bridge convergence on each initial fraction \(a<1\), weight the free path by the ratio of the remaining-step free probability to the full-step free probability. The aperiodic local central limit theorem gives a uniform bound depending on \(a,t,x,y\), and convergence on compact scaled positions to the Gaussian density ratio. This gives convergence on the initial fraction by the ordinary invariance principle. Reversal controls the final fraction, giving tightness on the whole interval. The event that the entire path lies in the open set \(U\) is open in the uniform topology. Its occurrence ensures survival at all lattice times. The Brownian bridge survival probability multiplied by the free Gaussian density gives the indicated Dirichlet kernel. This last identity follows by conditioning at the first exit and subtracting the paths that exit before \(t\).
 
 Integrate the nonnegative transition probabilities in \(t\) and apply Fatou. The factor of two for the lazy Green function cancels the Brownian time change. Thus
-\begin{equation*}
-       \liminf L^{d-2}g_L(v_L,w_L)\ge G_U(y,x).
-\end{equation*}
+\[
+\liminf L^{d-2}g_L(v_L,w_L)\ge G_U(y,x).
+\]
 This also holds for coincident limiting endpoints, and for \(x\notin U\) the lower bound is zero. For nonzero limiting mass, couple the normalized measures \(\sigma_L/\|\sigma_L\|\) to their normalized limit with almost sure convergence of the sampled positions. Fatou again gives the third estimate of (4). The case of zero limiting mass has a trivial lower bound.
 
 \section{Collecting particles without toppling the target}
 
 Use the input restricted to \(V_L\). Set aside all \(\xi_L(w)\) particles there, collect every further arrival at \(w\), and stabilize the remaining sites with killing on exit. Let \(K_L\) count all collected particles including the initial ones. Let \(S'\) be the set of terminal sleepers away from the target. We claim
-\begin{equation}
-                          K_L\to\infty\quad\text{in probability}.   \tag{5}
-\end{equation}
-Give each label an independent free trajectory, revealing a step only at a jump and using independent sleep coins. Select labels by a rule using only past observations. The stopped experiment has the required stack law. Conditional on any finite stopped history the unused suffixes are independent free walks from the stopped locations. These experiments terminate almost surely by the finite absorbing construction of \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/9698}{Issue \#9698 (PC-13977) §1}.
+\[
+K_L\to\infty\quad\text{in probability}.   \tag{5}
+\]
+Give each label an independent free trajectory, revealing a step only at a jump and using independent sleep coins. Select labels by a rule using only past observations. The stopped experiment has the required stack law. Conditional on any finite stopped history the unused suffixes are independent free walks from the stopped locations. These experiments terminate almost surely by the finite absorbing construction of Supporting Restoration Supplement \S 1 (see also \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/9698}{Issue \#9698 (PC-13977) \S 1}).
 
 Let \(Y\) count visits to \(w\) on all full free paths before exit from \(V_L\). Let \(Z\) and \(W\) count such visits in the unused suffixes of sleepers and collected particles respectively, including their suffix starting locations. Then
-\begin{equation}
- Y=Z+W,\qquad EY=\sum_v \xi_L(v) g_L(v,w),\qquad
+\[
+Y=Z+W,\qquad EY=\sum_v \xi_L(v) g_L(v,w),\qquad
  E[Z\mid{\cal H}]=\sum_{v\in S'}g_L(v,w),\qquad
  E[W\mid{\cal H}]=K_L g_L(w,w),                                    \tag{6}
-\end{equation}
+\]
 where \({\cal H}\) denotes the entire stopped history. There is no departure from the target in this experiment.
 
 A free path starting at \(v\) has second moment of its visit count at most \(2g_L(w,w)g_L(v,w)\), by summing pairs of visits in time order. Thus \({\rm Var}\,Y\le C L\,EY\). Choose \(\delta>0\) so the right hand side of the last line in (4) exceeds \(\rho e_U(y)+4\delta\). With probability tending to one, \(Y/L^2\ge\rho e_U(y)+2\delta\). Indeed the mean eventually exceeds \(L^2(\rho e_U(y)+3\delta)\), and Chebyshev's inequality for a fixed relative deviation applies even if \(EY/L^2\) diverges.
 
 The conditional variance of \(Z\) is at most \(CL\sum_v g_L(v,w)=O(L^3)\). The law of \(S'\) is stochastically bounded above by \(\nu\) on \(V_L\). This follows from killing at \(w\) and at the outside, adding a particle at every site, and using the finite-volume stationary comparison. For a field \(f\) of law \(\nu\), the random sum
-\begin{equation*}
-                    L^{-2}\sum_v g_L(v,w) f(v)
-\end{equation*}
+\[
+L^{-2}\sum_v g_L(v,w) f(v)
+\]
 converges to \(\rho e_U(y)\) in \(L^2\). Its weights are nonnegative, have bounded sum and have maximum \(O(L^{-1})\). In the variance the pairs at distance at most a fixed \(r\) have total weight \(O_r(L^{-1})\), and the remaining covariances are uniformly small for large \(r\) by mixing. The comparison and the variance bound imply \(Z/L^2\le\rho e_U(y)+\delta\) with probability tending to one. Therefore \(W\ge\delta L^2\) with probability tending to one. For fixed \(M\),
-\begin{equation*}
-     \Pr(K_L\le M,\ W\ge\delta L^2)
+\[
+\Pr(K_L\le M,\ W\ge\delta L^2)
                          \le MC_U/(\delta L)
-\end{equation*}
+\]
 by conditioning in (6), which proves (5).
 
 
 \section{From collection to a local law}
 
-Compare with the ordinary killed process on \(V_L\), before passing to full space. Its restriction to any window is dominated by \(\nu\). For the opposite bound, any subsequence has a further subsequence on which \(\xi_L(w)\to\infty\) or those counts stay bounded. In the first case discard all other input and kill on leaving the cube \(w+Q_m\) for fixed \(m\), with \(Q_m=[-m,m]^d\cap\mathbb Z^d\). This operation decreases the terminal law. The point drive in this fixed cube tends to the stationary law \(\pi_{Q_m}\) by \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/9749}{Issue \#9749 (PC-10345, Appendix) §2}. Letting \(m\to\infty\) gives the claim.
+Compare with the ordinary killed process on \(V_L\), before passing to full space. Its restriction to any window is dominated by \(\nu\). For the opposite bound, any subsequence has a further subsequence on which \(\xi_L(w)\to\infty\) or those counts stay bounded. In the first case discard all other input and kill on leaving the cube \(w+Q_m\) for fixed \(m\), with \(Q_m=[-m,m]^d\cap\mathbb Z^d\). This operation decreases the terminal law. The point drive in this fixed cube tends to the stationary law \(\pi_{Q_m}\) by Supporting Restoration Supplement \S 5 (see also \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/9749}{Issue \#9749 (PC-10345)}). Letting \(m\to\infty\) gives the claim.
 
-In the bounded case \(K'_L=K_L-\xi_L(w)\to\infty\) in probability. Apply the killing and Poisson comparison Supporting Local Comparison §1, (4) to all directed jump options into \(w\). Denote by \(F(\theta,t)\) the law obtained by restoring those options with probability \(\theta\) and adding independently \(\operatorname{Poisson}(t)\) active particles at \(w\). For \(0<\theta_0<\theta_1<1\), \(T>0\), put \(a=T/(\theta_1-\theta_0)\). If \(H\) is increasing with values in \([0,1]\), the comparison gives
-\begin{equation}
- E_{1,0}H\ge E_{\theta_0,T}H
+In the bounded case \(K'_L=K_L-\xi_L(w)\to\infty\) in probability. Apply the killing and Poisson restoration comparison Supporting Restoration Supplement \S \S 3--4, (R7)--(R10) to all directed jump options into \(w\). Denote by \(F(\theta,t)\) the law obtained by restoring those options with probability \(\theta\) and adding independently \(\operatorname{Poisson}(t)\) active particles at \(w\). For \(0<\theta_0<\theta_1<1\), \(T>0\), put \(a=T/(\theta_1-\theta_0)\). If \(H\) is increasing with values in \([0,1]\), the comparison gives
+\[
+E_{1,0}H\ge E_{\theta_0,T}H
            -T\,\Pr\!\left\{\mathrm{Bin}(K'_L,1-\theta_1)<a\right\}. \tag{7}
-\end{equation}
-Here monotone restoration first bounds \(E_{1,0}H\) below by \(E_{\theta_1,0}H\). To justify the uniform bound on the error integral, replay the outside stabilization of §3 before processing any particle at \(w\), including those there initially or by Poisson addition. This is legal since in the replay no particle leaves \(w\). The initial \(K'_L\) incoming options are thinned by independent marks. The total number of kills on designated options is at least the number of those initial marks greater than \(\theta_1\) along the entire comparison interval. This proves (7) for the general input, with the probability computed by first drawing \(K'_L\).
+\]
+Here monotone restoration first bounds \(E_{1,0}H\) below by \(E_{\theta_1,0}H\). To justify the uniform bound on the error integral, replay the outside stabilization of \S 3 before processing any particle at \(w\), including those there initially or by Poisson addition. This is legal since in the replay no particle leaves \(w\). The initial \(K'_L\) incoming options are thinned by independent marks. The total number of kills on designated options is at least the number of those initial marks greater than \(\theta_1\) along the entire comparison interval. This proves (7) for the general input, with the probability computed by first drawing \(K'_L\).
 
 For fixed parameters the error tends to zero. Discard the entire original input on the right of (7) and kill on leaving \(w+Q_m\), which decreases the expectation. After translation the resulting lower bound is independent of \(L\) for \(B\subset Q_m\) and \(L\) large. Take \(L\to\infty\), then \(\theta_0\uparrow1\) with \(\theta_1=(1+\theta_0)/2\). Finite-graph continuity and bounded convergence in the Poisson count give the ordinary point drive. Take \(T\to\infty\) and then \(m\to\infty\) as in the first case. Thus all increasing tests on \(w+B\) converge to their \(\nu\) expectations. The full-space terminal law lies between the killed and stationary limits. Inclusion-exclusion gives (2) along the given sequence. Compactness proves uniformity on \(K\).
 
-For any \(I_L\) as in §1, couple \(S_L\) below a field with law \(\nu\) on the union of the windows. The expected fraction of windows with a discrepancy is at most the sum, over \(z\in B\), of the maximal deficits of the corresponding single-site probabilities. This tends to zero by (2), and the fraction is bounded by one. For the \(\nu\) field, mixing gives the law of large numbers in \(L^2\) for these pattern frequencies. At most \(|I_L|(2r+1)^d\) pairs of centers have sup distance at most \(r\). All remaining covariances become uniformly small as \(r\) increases. This proves the empirical assertion.
+For any \(I_L\) as in \S 1, couple \(S_L\) below a field with law \(\nu\) on the union of the windows. The expected fraction of windows with a discrepancy is at most the sum, over \(z\in B\), of the maximal deficits of the corresponding single-site probabilities. This tends to zero by (2), and the fraction is bounded by one. For the \(\nu\) field, mixing gives the law of large numbers in \(L^2\) for these pattern frequencies. At most \(|I_L|(2r+1)^d\) pairs of centers have sup distance at most \(r\). All remaining covariances become uniformly small as \(r\) increases. This proves the empirical assertion.
 
 \section{Recovering the measure and identifying examples}
 
 Cover \(D\cap{\cal O}\) up to arbitrarily small volume by a finite disjoint family of half-open cubes with closures contained there. For example, use dyadic cubes of a common sufficiently fine mesh inside a large bounded region. Each cube's mass converges in \(L^2\) by the single-site empirical assertion and lattice counting. The full terminal mass is the total input mass almost surely. Thus the mass left outside these cubes converges in \(L^2\) to the arbitrarily small residual. Uniform continuity of a bounded continuous test on a bounded neighborhood of the cubes allows approximation by step functions with arbitrarily small error there, also when cell averages replace the value at a site. The residual contributes at most its mass times the sup norm. This proves (3) and its \(L^2\) version. The random-measure statement follows, for example, by the bounded-Lipschitz metric and the same finite partition.
 
 For a filled region, Riemann sums give \(\sigma=\mathbf1_A\,dx\). From Supporting Obstacle Analysis we have \(u\) continuous, positive precisely on \(\Omega\), zero on its complement, and \(-\Delta u/(2d)=\mathbf1_A-\rho\) in \(\Omega\). Fix \(y\in\Omega\). On increasing smooth \(U\Subset\Omega\) exhausting \(\Omega\),
-\begin{equation*}
-    \int_U G_U(y,x)(\mathbf1_A(x)-\rho)\,dx
+\[
+\int_U G_U(y,x)(\mathbf1_A(x)-\rho)\,dx
                               =u(y)-E_y u(X_{\tau_U}).
-\end{equation*}
+\]
 This is the Dirichlet representation on \(U\), obtained also by mollifying the equation and passing to the limit against the integrable Green kernel. The last expectation tends to zero since \(u\) is continuous with compact support and vanishes on \(\partial\Omega\). Indeed every positive level set bounded away from zero is eventually contained in \(U\). This proves the strict witness in (1). The mass identity follows from the same obstacle theorem. The empty input is immediate.
 
-For a single atom of mass one at zero take \(D=B(0,R)\) of volume \(1/\rho\). Inside \(D\), \(G_D(y,0)-\rho e_D(y)>0\). At radius \(0<r<R\) its derivative is \(2\rho r-2r^{1-d}/\omega_d<0\), where \(\omega_d\) is the unit ball volume. The function vanishes at \(R\), and the value at zero is obtained by its inward limit. Thus (1) holds with \(U=D\). With \(L=n^{1/d}\), (3) gives the mass estimate for a point drive without any prior shape input. For \(d\ge2\), the inner and outer estimates in the inner-radius filling estimate and the outer-boundary estimate, combined as in Supporting Local Comparison §3, then give \(n/|\mathrm{visited}|\to\rho\) in probability. This identifies the density used for the filled region.
+For a single atom of mass one at zero take \(D=B(0,R)\) of volume \(1/\rho\). Inside \(D\), \(G_D(y,0)-\rho e_D(y)>0\). At radius \(0<r<R\) its derivative is \(2\rho r-2r^{1-d}/\omega_d<0\), where \(\omega_d\) is the unit ball volume. The function vanishes at \(R\), and the value at zero is obtained by its inward limit. Thus (1) holds with \(U=D\). With \(L=n^{1/d}\), (3) gives the mass estimate for a point drive without any prior shape input. In every dimension \(d\ge1\), the self-contained local sleeper-density and outer-boundary bounds (D2)--(D3) together with the inner-radius jump estimate (D4) in Supporting Point-Source Density Identification yield the shape containment \(B(0,(1-\epsilon)R)\subset\mathcal V\subset B(0,(1+\epsilon)R)\) with probability tending to one and \(n/|\mathcal V|\to\rho\) in probability and in every finite \(L^p\) (D5) (a quantitative higher-dimensional shape theorem was also given in \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5294}{PC-7374, Issue \#5294}, though we do not rely on it here). This identifies \(\rho = \zeta_a\) with the point-source density used for the filled region.
 
-In dimension one the visited set is an interval containing zero. For either endpoint, an overshoot beyond \((R+\epsilon)L\) forces a visit to the corresponding deterministic site at distance \(\lfloor (R+\epsilon)L\rfloor\) from zero. The ball there of radius \(\epsilon L/3\) has \(o_{\Pr}(L)\) sleepers by (3), whereas a hit with so few sleepers has vanishing probability by the one-dimensional fresh-site estimate. Both inner intervals of fixed positive length just inside \(\pm R\) contain sleepers with probability tending to one by (3). This proves the endpoint and density statements for \(d=1\) as well.
+In dimension one the visited set is an interval containing zero. For either endpoint, an overshoot beyond \((R+\epsilon)L\) forces a visit to the corresponding deterministic site at distance \(\lfloor (R+\epsilon)L\rfloor\) from zero. The ball there of radius \(\epsilon L/3\) has \(o_{\Pr}(L)\) sleepers by (3), whereas a hit with so few sleepers has vanishing probability by the source-free local sleeper estimate (D2) in Supporting Point-Source Density Identification. Both inner intervals of fixed positive length just inside \(\pm R\) contain sleepers with probability tending to one by (3). This proves the endpoint and density statements for \(d=1\) as well.
 
 \section{A criterion allowing critical plateaus}
 
 Suppose \(\sigma\) is concentrated on an open set \(D\) of finite volume with \(\rho |D|=\|\sigma\|\). Assume
-\begin{equation*}
-     \int_D v\,d\sigma\ \ge\ \rho\int_D v\,dx
-\end{equation*}
+\[
+\int_D v\,d\sigma\ \ge\ \rho\int_D v\,dx
+\]
 for the bounded nonnegative superharmonic tests on \(D\). Then (3) applies for arbitrary finite measures, with no density assumptions.
 
 Indeed the capped Dirichlet Green kernels \(G_D(y,\cdot)\wedge M\) are allowed tests. Monotone convergence proves \(G_D\sigma\ge\rho e_D\). All expected lifetimes are bounded uniformly. At a sufficiently large fixed time the free probability of being in \(D\) is at most \(C_dt^{-d/2}|D|<1/2\), and iteration bounds the tail. For any \(\eta>0\), add deterministic active particles with rescaled measure tending weakly to \(\eta\mathbf1_D\,dx\). Such approximations follow by approximating the measure with finitely many atoms, rounding positions to the mesh and masses to multiples of \(L^{-d}\), and taking a diagonal sequence. In the augmented limit the Green excess in \(D\) is at least \(\eta e_D>0\). Smooth inner exhaustion gives a witness in (1) at every point of \(D\).
 
-For a bounded finite union \(Q\) of boxes compactly contained in \(D\), §4 gives convergence of the augmented terminal mass there to \(\rho|Q|\) in \(L^2\). Couple the two terminal laws in increasing order on that finite set of lattice sites. The expected difference of their scaled masses on this set is at most the full added mass. Indeed the expectations of the differences are nonnegative at every site, and over all sites their sum is the added mass by conservation. Take \(L\to\infty\) and then \(\eta\downarrow0\) to get convergence in \(L^1\) for the original input. The masses are uniformly bounded, so convergence also holds in \(L^2\). The partition argument of §5 completes the proof.
+For a bounded finite union \(Q\) of boxes compactly contained in \(D\), \S 4 gives convergence of the augmented terminal mass there to \(\rho|Q|\) in \(L^2\). Couple the two terminal laws in increasing order on that finite set of lattice sites. The expected difference of their scaled masses on this set is at most the full added mass. Indeed the expectations of the differences are nonnegative at every site, and over all sites their sum is the added mass by conservation. Take \(L\to\infty\) and then \(\eta\downarrow0\) to get convergence in \(L^1\) for the original input. The masses are uniformly bounded, so convergence also holds in \(L^2\). The partition argument of \S 5 completes the proof.
 
-This comparison works for patterned windows too, after averaging over a macroscopic set of centers in \(Q\), since each discrepancy affects at most \(|B|\) windows. It makes no claim at a specific contact point of zero excess. For example, finitely many atoms each centered in its own ball of volume equal to its mass divided by \(\rho\), with disjoint balls, satisfy the criterion by the superharmonic mean inequality. The extension to arbitrary inputs with no assumed quadrature inequality is in the general-input extension.
+This comparison works for patterned windows too, after averaging over a macroscopic set of centers in \(Q\), since each discrepancy affects at most \(|B|\) windows. It makes no claim at a specific contact point of zero excess. For example, finitely many atoms each centered in its own ball of volume equal to its mass divided by \(\rho\), with disjoint balls, satisfy the criterion by the superharmonic mean inequality. The extension to arbitrary deterministic finite-measure inputs with no assumed quadrature inequality is proved self-containedly in Supporting Restoration Supplement \S 7, (R14)--(R17).
 
 \section{Scope and overlap}
 
 \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/7556}{Issue \#7556} already claims the filled-region limit, giving a quantitative argument on the line and referring to results in higher dimensions. The same card now lists a B. The contribution here is the local theorem at every moving strictly active target, including singular and distributed approximating inputs, the empirical pattern statement on arbitrary growing sets, and a common argument for all dimensions. The proof establishes convergence in probability for the macroscopic field. It makes no assertion of almost sure convergence along an arbitrary joint coupling of the inputs and stacks.
 
-\part{Supporting Proof: Local Equilibration by Restoring Killed Jumps}
+\part{Active Addition, Restoration with Poisson Input, and the General Finite-Measure Limit}
+This self-contained supplement accompanies \textbf{PC-7377} (\texttt{PROOF.md}).
+Throughout, \textbf{Q} denotes \texttt{PROOF.md} (*Interior local equilibrium and quadrature
+for activated random walk*). \textbf{L} denotes the superseded earlier
+\texttt{SUPPORTING\_LOCAL.md} from the initial revision; the proofs below replace it
+completely and do not depend on L.
 
-Keep \(V,D,R,\epsilon,n,\rho\) as in the inner-radius filling estimate. Let \(\eta_n\) be the final sleeper field with all \(n\) particles initially active at zero. We allow either the full lattice or killing on exit from \(V\), with vacant sites outside \(V\) for the latter. For every finite \(B\subset\mathbb Z^d\),
-\begin{equation}
- \sup_{w\in D}
- \left\|\mathcal L((\eta_n(w+x))_{x\in B})-\nu_B\right\|_{\rm TV}
-                 \longrightarrow0.                                \tag{1}
-\end{equation}
-This extends the range of \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/9749}{Issue \#9749 (PC-10345)} to the full interior with any fixed relative margin. The argument uses only the one-target collection assertion of INNER (1), with no rate required. We first prove a finite comparison.
+The finite algebra in \S \S 1--3 is the argument of issue 9698, PC-13977,
+restated here. The increasing weight on a kill count and its joint
+comparison with Poisson addition are proved in \S \S 3--4. Section 4 gives
+Q (7) and a version allowing arbitrarily many initial particles at the
+target without a case split.
 
-\section{Killing and Poisson addition at a common site}
+\begin{center}
+\small
+\begin{tabular}{p{0.44\textwidth}|p{0.44\textwidth}}
+\hline
+Earlier reference & Replacement in this supplement \\
+\hline
+L, ``PROOF (3), (4)'' & (R3), (R4) in \S 2, with the marked variables from \S 1 \\
+L, ``PROOF \S 3'' and ``PROOF (8)'' & (R6) in \S 3 and the first identity of (R8) in \S 4 \\
+L (2)--(4), also cited as ``Supporting Local Comparison \S 1'' in Q & (R7)--(R9), followed by (R10) for Q (7) \\
+L, ``PROOF \S \S 3--5'', and Q \S \S 3--4, finite comparisons & \S \S 3--5 below, including continuity and passage to full space \\
+L, ``LIMITS \S \S 1, 2, 4'', and Q, wired limits and mixing & \S \S 5--6 below \\
+L, ``INNER (1)'', as used for local convergence & Q (4)--(6), with the point source and the ball described in \S 5 below \\
+Q \S 6, ``general-input extension'' & \S 7 below \\
+\hline
+\end{tabular}
+\end{center}
 
-On a finite graph as in \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/9698}{Issue \#9698 (PC-13977)}, designate a group of jump options all originally leading to one vertex \(w\). At these options let the particle reach \(w\) with probability \(\theta\) and be killed otherwise. Use an arbitrary fixed finite active input and add an independent \({\rm Poisson}(t)\) number of active particles at \(w\). Denote the terminal law by \(F(\theta,t)\), the number killed by the designated options by \(N\), and the final sleeper set by \(S\). For the following formulas \(x_w\) is the ordinary unmarked addition operator on the graph with parameter \(\theta\).
+No estimate for the radius of the visited set enters these steps.
+Identifying a density from the \textbf{number of visited sites} is a separate
+argument. In particular, weak convergence of the sleeper measures alone
+does not prove an outer radius bound. For the separate shape argument,
+Supporting Point-Source Density Identification (D1) follows from Q (1)--(3) and \S \S 1--5 below
+without any shape input. Its (D4) and (D3) supply the inner and outer
+estimates cited in L \S 3 and Q \S 5. Its (D5) then identifies the
+point-source aggregate density in every dimension.
 
-\textbf{An increasing weight on kills.} For every nonnegative nondecreasing function \(h\) of at most linear growth, the vector
-\begin{equation*}
-                     E_{\theta,t}[h(N)e_S]
-\end{equation*}
-belongs to the cone in PROOF (4). To verify this, fix the extra particle count and give these kills a variable \(z\). Write \(p(z)=\sum_m p_m z^m\) for the joint generating vector of \((N,S)\). For each \(j\), write \(M_j(z)=\sum_l M_{j,l}z^l\) in PROOF (3). All \(M_{j,l}\) are nonnegative by their restricted-path interpretation. Each coefficient \(r_{j,k}\) of \(D_j(z)p(z)\) is nonnegative since it counts trajectories never visiting \(j\). Consequently
-\begin{align*}
- D_j(1)\sum_m h(m)p_m
-    &=\sum_k h(k)r_{j,k}\\
-    &\quad+t_j\sum_{l,m}\big(h(l+m)-h(m)\big)
-                           M_{j,l}\Pi_{j1} p_m\ \ge0 .             \tag{2}
-\end{align*}
-Here \(t_j\) denotes the local jump-to-sleep ratio as in PROOF. These sums are finite since kills consume particles. Averaging over the Poisson count preserves all inequalities. Thus \((x_w-I)E_{\theta,t}[h(N)e_S]\) pairs nonnegatively with every increasing test by PROOF §3.
+\section{Finite stabilization and marked trajectories}
 
-For \(0<\theta<1\), the following identities hold, with a right derivative at \(t=0\).
-\begin{equation}
- \partial_\theta F=\frac{1}{1-\theta}(x_w-I)E_{\theta,t}[N e_S],
+Let \(V\) be a finite graph. On jumping at \(i\) choose \(j\in V\) with
+probability \(P_{ij}\), and the sink with the remaining probability.
+Options may have distinct labels, even at the same destination.
+Every site must have a positive-probability path to the sink.
+The independent instructions at \(i\) are sleep with probability
+\(s_i=\lambda_i/(1+\lambda_i)\) and jump with probability \(q_i=1-s_i\),
+with \(0<\lambda_i<\infty\). Write \(t_i=q_i/s_i\).
+A sleep acts on a lone active particle and does nothing to a group.
+An arrival wakes a sleeper. A legal step uses the next instruction at
+a site with at least one active particle. These are the jump and sleep
+probabilities for the continuous-time model. At a multiply occupied site
+ineffective sleep attempts can be skipped until the next jump.
+
+Order local states by \(0<\mathrm{sleep}<1<2<\cdots\).
+An arrival after a legal local instruction can be moved before it,
+preserving legality and the local outcome. For the sleep instruction
+this uses immediate waking. A self-loop is a departure and immediate arrival.
+Each local operation is increasing on its legal domain. Thus, to compare two
+runs on the same stacks, advance all arrivals at a site to its beginning
+in the local computation. A legal run cannot first exceed the counts of
+a legal stabilization at a site. At that instant it has used the same
+local instructions and has received at most as many arrivals there,
+so the site must be stable. This proves uniqueness of the instruction
+counts, the terminal state and every labeled exit count.
+
+For a fixed total particle bound the stabilization length has a geometric
+tail in blocks of bounded length. Prescribe distance-decreasing jumps to the
+sink at successive active sites. The sum of distances to the sink over all
+particles decreases at every prescribed step. The probability of the prescribed
+choices is bounded below by a positive constant for a whole block.
+This bound is uniform in a neighborhood of a fixed parameter whenever
+its finitely many exit paths keep positive probability there.
+Conditional on a finite history obtained by reading only needed instructions,
+the unused suffixes remain independent fresh stacks. This follows by
+conditioning separately on each such history. Advancing extra active
+inputs to the start preserves legality of a previous run. Processing
+the extra inputs afterward gives the stabilization with all inputs
+present initially. In particular active additions commute, including
+multiplicative weights for labeled exits.
+
+Mark a chosen class of sink exits and assign a weight \(y\in[0,1]\)
+per marked exit. Other sink exits have weight one. Let \(c_i(y)\)
+be the sum of the weighted sink probabilities conditional on a jump
+at \(i\). On \(W\subset V\) retain these same weights, but give weight
+zero to transitions into \(V\setminus W\). Thus trajectories entering
+a forbidden vertex are discarded.
+
+Vectors on \(W\) have basis \(e_S\) for sleeper sets \(S\subseteq W\).
+Write \(x_i\) for the weighted active-addition operator on this space.
+Define
+\[
+m_i=c_i(y)I+\sum_{\ell\in W}P_{i\ell}x_\ell,\qquad
+ z_i=(1+t_i)x_i-t_i m_i .
+\]
+Adding twice at \(i\) forces a jump before either added particle can sleep.
+If \(i\) is vacant, separate the first instruction after a single addition.
+This gives
+\[
+x_i(x_i-m_i)=0,\qquad
+ z_i e_S=e_{S\cup\{i\}}\quad(i\notin S).                              \tag{R1}
+\]
+For the first identity, after the jump the residual input consists of one
+addition at \(i\) and the jump destination, with any original sleeper at
+\(i\) awake as in a single addition.
+
+The commutative polynomial algebra in the \(x_i\) modulo the first
+relations in (R1) identifies with the vector space via action on
+\(e_\varnothing\). Indeed put \(x_B=\prod_{i\in B}x_i\).
+For \(i\in B\), \(x_Bx_i=x_Bm_i\). Solving these linear equations
+for \(i\in B\) uses the inverse of \(I-P_{BB}\), which exists by
+absorption. Thus multiplication by any generator keeps the square-free
+span invariant. Its dimension is at most \(2^{|W|}\). The square-free
+products of the \(z_i\) give every basis vector by (R1), proving the
+identification.
+
+\section{Removal of a site and the positive cone}
+
+Write \(W-j=W\setminus\{j\}\).
+Substitute \(x_j=0\) and keep the other active variables to obtain the
+map \(D_j^W\) into the algebra on \(W-j\). Relation (R1) gives exactly
+the smaller relations. On a monomial of \textbf{active} inputs this discards
+precisely those trajectories which visit \(j\), including initial visits.
+In particular the remaining vector has nonnegative polynomial coefficients
+in \(y\). The substitutions commute,
+\[
+D_j^{W-k}D_k^W=D_k^{W-j}D_j^W \quad(j\ne k).          \tag{R2}
+\]
+Let \(\Pi_{j0}^W,\Pi_{j1}^W\) select configurations with \(j\) vacant
+or occupied, respectively, then erase \(j\). Write \(E_j^W\) for
+extension by a vacancy. Substitution in the \(z_i\) basis gives
+\[
+\begin{aligned}
+ M_j^W&=c_j(y)I+\sum_{\ell\in W-j}P_{j\ell}x_\ell^{W-j},\\
+ D_j^W&=\Pi_{j0}^W-t_j M_j^W\Pi_{j1}^W,\qquad
+ A_j^W=I-E_j^W D_j^W .
+ \end{aligned} \tag{R3}
+\]
+Indeed \(z_j\) becomes \(-t_j M_j^W\) and each other \(z_i\) becomes
+the smaller stable variable. Thus \(D_j^WE_j^W=I\).
+The operator \(A_j^W\) vanishes on vacant components at \(j\).
+On occupied ones it retains the vector and adds the nonnegative term
+\(t_jE_j^WM_j^W\Pi_{j1}^W\).
+
+We use the cone
+\[
+{\cal C}_W=\{p\ge0:\ D_j^W p\ge0\text{ for every }j\in W\}.           \tag{R4}
+\]
+All these inequalities are coordinatewise. For \(j\ne k\) the operator
+\(B_{jk}=M_j^W E_k^{W-j}-E_k^{W-j}M_j^{W-k}\) is nonnegative.
+The first term starts with \(k\) vacant, jumps from \(j\) and stabilizes
+forbidding \(j\). The second retains just the paths also avoiding \(k\).
+By (R3),
+\(D_j^W E_k^W=E_k^{W-j}D_j^{W-k}-t_jB_{jk}\Pi_{j1}^{W-k}\).
+Substituting into \(D_j^WA_k^W\) and using (R2) gives
+\[
+D_j^W A_k^W=A_k^{W-j}D_j^W+
+                   t_j B_{jk}\Pi_{j1}^{W-k} D_k^W .                \tag{R5}
+\]
+Both terms are nonnegative on the cone. Since \(D_k^W A_k^W=0\),
+every \(A_k^W\) preserves the cone. There \(0\le A_k^Wp\le p\) by (R3).
+
+\section{Addition and increasing weights on kills}
+
+First work with \(W=V,\ y=1\). Omit domain superscripts.
+The kernel of \(D_i\) is the ideal generated by \(x_i\), because imposing
+\(x_i=0\) presents exactly the smaller algebra. Thus \((x_i-m_i)A_i=0\).
+The operator \(T_i=q_i I+s_i A_i\) preserves the cone and \(0\le T_ip\le p\)
+on it. Decompose \(p=E_iD_i p+A_i p\) and use \(x_i=s_i z_i+q_i m_i\)
+on the first part and \(x_i=m_i\) on the second. This gives
+\[
+(x_i-I)p=s_i(z_i-I)E_iD_i p
+                  +\sum_{\ell\in V}P_{i\ell}(x_\ell-I)T_i p.         \tag{R6}
+\]
+For \(p\in{\cal C}_V\) the first term pairs nonnegatively with every
+increasing test on sleeper sets. This follows by (R1), since \(E_iD_i p\)
+is nonnegative and supported on vacancies at \(i\). Iterate the second
+term. At depth \(k\) all vectors inside the differences are in the cone
+and bounded above by \(p\). The sum of the remaining \(\ell^1\) norms
+is bounded by \(2\|p\|_1\Pr_i(\text{walk survives }k\text{ jumps})\to0\).
+Therefore adding at \(i\) increases the law in stochastic order for
+every \(p\in{\cal C}_V\). This includes any stabilized all-active input
+by the no-visit interpretation of \(D_j\). Repeating the assertion uses
+the new all-active input each time. No order assertion for an arbitrary
+initial population of sleepers is needed.
+
+Now let \(N\) count designated kills and \(S\) be the final sleeper set.
+With fixed finite active input use \(p(y)=E[y^N e_S]=\sum_m p_m y^m\),
+\(M_j(y)=\sum_l M_{j,l}y^l\), and
+\(D_j(y)p(y)=\sum_k r_{j,k} y^k\).
+All the coefficients displayed here are nonnegative by their trajectory
+interpretations. They vanish above finite degrees because a kill consumes
+a particle. For any nonnegative nondecreasing function \(b\) on the
+nonnegative integers, coefficient comparison in (R3) gives
+\[
+D_j(1)\sum_m b(m)p_m
+ =\sum_k b(k)r_{j,k}
+ +t_j\sum_{l,m}\big[b(l+m)-b(m)\big]M_{j,l}\Pi_{j1}p_m\ \ge0.        \tag{R7}
+\]
+Consequently \(E[b(N)e_S]\in{\cal C}_V\) at \(y=1\).
+Mixtures of active inputs preserve this conclusion whenever the weight
+is integrable. One can also count kills of proposed initial particles
+rejected before stabilization. Condition on the initial choices and
+replace \(b(m)\) by \(b(m+r)\) for \(r\) initial rejections.
+
+\section{Restoration, Poisson addition and Q (7)}
+
+In a finite graph satisfying \S 1 choose a collection of directed jump
+options with the \textbf{same} original destination \(w\). Each time one is
+chosen, let it succeed with probability \(\theta\), and otherwise kill
+the particle. Use independent decisions at every occurrence. Ordinary
+sink exits remain unchanged. Start with a fixed list of active particles
+and add an independent \(\operatorname{Poisson}(t)\) number at \(w\).
+Write \(F(\theta,t)\) for the resulting terminal law and \(N\) for the
+number of designated kills. An optional variant subjects some fixed
+original particles at \(w\) to the same independent success test initially,
+counting each rejection as a designated kill. The Poisson additions are
+always admitted.
+
+Let \(x_w\) denote ordinary addition at \(w\) in the graph at parameter
+\(\theta\), without an initial admission test. For \(0<\theta<1\),
+\[
+\partial_\theta F=\frac{1}{1-\theta}(x_w-I)E_{\theta,t}[N e_S],
+      \qquad \partial_t F=(x_w-I)F .                                \tag{R8}
+\]
+The \(t\)-derivative is from the right at zero. To prove the first
+identity, fix the extra count and choose a deterministic legal rule.
+Differentiate the probability of each trajectory, selecting one
+Bernoulli decision at a time. This is legitimate on compact subintervals
+of \(0<\theta<1\): absolute derivatives are bounded by a constant times
+the probability times the number of decisions. The geometric tail in
+\S 1 is locally uniform. For any history just before the chosen decision,
+the two continuations differ by one active particle at \(w\). If some
+initial decisions are still pending, first average over their common
+remaining choices. By abelianness and fresh suffixes, the successful
+continuation has the law \(x_w\) applied to the failed continuation.
+The contribution from this history is the difference of those two laws
+times the probability of reaching the decision. Multiplying by
+\(1-\theta\) restores the probability of failing there. Summing counts
+each actual kill once. This argument includes decisions on repeated
+uses of a jump option and the optional initial decisions.
+
+With \(q\) original and \(k\) extra particles, the norm of this derivative
+is at most \(2(q+k)/(1-\theta)\). Thus averaging and differentiating the
+Poisson series are justified locally uniformly with bounded \(t\).
+Differentiation of its weights gives the second identity, since adding
+one more Poisson particle deterministically is \(x_w\) on the terminal
+law. At fixed \(t\) restoration increases all increasing expectations,
+by (R6)--(R8) with \(b(m)=m\). This includes either endpoint by continuity.
+Indeed with finitely many particles use finite-step approximation and
+the exit paths available at that endpoint. At \(\theta=0\) every path
+using a designated option can end early by killing. At \(\theta=1\)
+the original graph has reachable sinks. Then average over the Poisson
+count by bounded convergence.
+
+Fix \(0<\theta_0<\theta_1<1,\ T>0\), set \(a=T/(\theta_1-\theta_0)\)
+and \(t(\theta)=a(\theta_1-\theta)\). For any increasing \(0\le H\le1\),
+\[
+E_{\theta_1,0}H\ \ge\ E_{\theta_0,T}H
+        -T\sup_{\theta_0\le\theta\le\theta_1}
+                   \Pr_{\theta,t(\theta)}\{N<a\}.                  \tag{R9}
+\]
+Indeed the derivative of the law along the segment is
+\[
+(x_w-I) E_{\theta,t(\theta)}
+             \left[\left(\frac{N}{1-\theta}-a\right)e_S\right].
+\]
+The positive part of the scalar weight is nondecreasing in \(N\).
+By (R7) and (R6) its contribution is nonnegative against \(H\).
+The negative part has magnitude at most \(a\mathbf1_{\{N<a\}}\).
+A single addition changes an expectation of a test valued in \([0,1]\)
+by at most one in absolute value. Integration proves (R9).
+
+Now designate \textbf{all} options into \(w\). Keep \(w\) unprocessed and
+stabilize the other sites, collecting arrivals there. For deterministic
+active input \(\xi\), let \(K'\) be the number of arrivals and
+\(K=K'+\xi(w)\). Give the \(K'\) incoming instructions fresh independent
+uniform marks, unseen by this stopped experiment. Replay the same
+outside run under \((\theta,t(\theta))\), still deferring every particle
+at \(w\). All off-target steps are legal with exactly their old local
+states, regardless of the marks, initial particles or Poisson count at
+\(w\). Every incoming mark greater than \(\theta_1\) causes a kill
+for any \(\theta\le\theta_1\). Complete the stabilization in legal order.
+Conditionally on \(K'\), the number of these guaranteed kills has law
+\(\operatorname{Bin}(K',1-\theta_1)\). It is at most \(N\).
+No conditional independence of the final sleeper set is asserted.
+
+Restoring from \(\theta_1\) to one at \(t=0\), then applying (R9), gives
+the precise inequality Q (7),
+\[
+\boxed{\displaystyle E_{1,0}H\ \ge\
+ E_{\theta_0,T}H-
+ T\Pr\{\operatorname{Bin}(K',1-\theta_1)<T/(\theta_1-\theta_0)\}.}    \tag{R10}
+\]
+The probability is averaged over the stopped experiment. In the variant
+with admission tests for \textbf{all} \(\xi(w)\) original target particles,
+(R10) holds with \(K\) in place of \(K'\) and the variant expectation
+on the right. Simply include the fresh marks of the original target
+particles in the guaranteed kills. The left side is unchanged.
+In either case one may further delete the entire original input on
+the right by conditioning on admissions and the Poisson count and
+applying \S 3. This gives the same lower comparison law in both versions.
+
+\section{Stationary law, point drive and the use of collection}
+
+Return to nearest-neighbor simple symmetric walk on \(\mathbb Z^d\),
+\(d\ge1\), with a fixed \(0<\lambda<\infty\), and kill upon leaving a
+finite domain \(V\). Extend sleeper sets by vacancies. All comparisons
+below concern stochastic order of the terminal laws.
+
+\textbf{Stationarity.} Put \(\pi_V=x_V e_\varnothing\), using \(y=1\).
+It is invariant under each active addition. In fact \(x_i x_V=m_i x_V\)
+for \(i\in V\), and invertibility of \(I-P\) gives \(x_i x_V=x_V\).
+If each drive site has positive probability this is the unique stationary
+law. From any configuration one can wake a sleeper by driving at it,
+then prescribe jumps along paths to the sink until all active particles
+are gone. Repetition clears the graph with positive probability.
+From empty, drive at any specified sites and prescribe immediate sleeps.
+This proves irreducibility. Every finite all-active terminal law is
+dominated by \(\pi_V\), since adding one active at each site gives
+exactly that law by commutation.
+
+\textbf{Domain comparison.} Embed a smaller domain in a larger one, first
+killing every jump from the old domain into the extra sites. With no
+extra input the old law is unchanged. Add any required extra active
+particles and restore the killed options one at a time by \S 4.
+Every intermediate graph has reachable sinks. Additional kills only
+shorten an original exit path. This proves the domain comparison for
+arbitrary finite active inputs and for \(\pi_V\). It also works with
+fixed additional killing probabilities, including the partially
+restored incoming options at \(w\) used in (R10).
+
+Consequently \(\pi_V\) has a common limit \(\nu\) on all finite windows
+along any increasing exhaustion. Indeed all-occupied probabilities for
+finite subsets increase to their suprema by cofinality. Inclusion-exclusion
+gives every pattern and consistency gives the law. It is translation
+invariant. Write \(\rho=\nu(\eta_0=1)\), where \(\eta_i\) is sleeper
+occupancy. In particular \(\rho\ge s=\lambda/(1+\lambda)>0\) by a
+single-site comparison.
+
+\textbf{Ordered couplings and mixing.} On a finite partial order a stochastically
+larger law admits an ordered coupling with the smaller one. Connect two
+copies of the state space according to the order, with source and sink
+capacities given by the two probabilities. The upward-closure inequalities
+give a unit flow by max-flow min-cut. On the countable lattice, extend
+couplings of finite restrictions by conditional sampling and pass to a
+weakly converging subsequence in the compact product space. Order then
+holds simultaneously at all sites.
+
+For disjoint finite sets \(V_i\), the product of the \(\pi_{V_i}\) is
+dominated by \(\nu\). Start with independent disjoint blocks by killing
+every interblock jump and apply the preceding comparisons. On windows
+\(W_i\subseteq V_i\), both \(\nu\) and the product of its separate
+window marginals dominate that same restricted product law.
+The probability of any discrepancy under either ordered coupling is at
+most the sum of the one-site deficits. Hence
+\[
+\left\|\nu_{\cup W_i}-\bigotimes_i\nu_{W_i}\right\|_{\rm TV}
+ \le 2\sum_i\sum_{v\in W_i}
+                       [\rho-\pi_{V_i}(\eta_v=1)].                 \tag{R11}
+\]
+Taking separated translates of fixed windows and disjoint surrounding
+boxes whose margins tend to infinity proves the mixing needed in Q.
+For the one-site deficits use
+\(\pi_{Q_m}(\eta_0=1)\le\pi_{V_i}(\eta_v=1)\le\rho\)
+when \(v+Q_m\subseteq V_i\), where \(Q_m=[-m,m]^d\cap\mathbb Z^d\).
+In particular the mean sleeper fraction under \(\pi_{Q_m}\) tends to
+\(\rho\), by neglecting a fixed-width boundary layer and then increasing
+the width. The fraction converges in \(L^2\) as well, by the coupling
+with \(\nu\) and the variance estimate below.
+
+\textbf{Full space.} With \(k\) particles there is a legal algorithm with a
+uniformly positive probability of finishing within \(k^2+k\) instructions
+from any possible state. From a multiply occupied site prescribe a jump
+in direction \(e_1\), continuing at the arrival site if it was occupied.
+Within \(k\) steps a vacancy is reached. The number of occupied sites
+has increased. Repeat until only singletons remain, then prescribe
+sleep for all active ones. Repeated trials give almost sure termination.
+In continuous time each prescribed active site has probability at least
+\(1/[k(1+\lambda)]\) of acting next, so the same conclusion holds.
+The empty input needs no steps. The finite least-action argument of \S 1
+applies to the union of the sites in any two finite runs. Thus with
+common stacks the killed stabilizations in increasing cubes eventually
+give the full-space result, because a finite stabilizing history fits
+inside some cube. The active additions and domain comparisons pass to
+the limit, all full-space terminal laws from finite all-active inputs
+are dominated by \(\nu\), and total particle number is conserved.
+
+\textbf{Point drive on a fixed cube.} Iterating \(x_w\) from empty on \(w+Q_m\)
+gives a law tending to \(\pi_{w+Q_m}\). To see this, maintain a mixture
+of square-free products \(x_B e_\varnothing\), initially \(B=\varnothing\).
+On multiplication by \(x_w\), route an auxiliary walk from \(w\)
+until it exits \(B\). At a site \(i\in B\) replace \(x_i x_B\)
+by \(m_i x_B\), which justifies each step. On reaching a vacant site
+of the cube insert it into \(B\), and at the sink leave \(B\) unchanged.
+Transience justifies this expansion by truncating the walk and taking
+the limit. Each proper \(B\) has positive probability of growth by
+connectivity, with a common lower bound over finitely many \(B\).
+Thus the mixture reaches the full cube almost surely. This proves the
+claim, also for a Poisson drive count of mean tending to infinity.
+Restricting full-space point drives to fixed cubes gives a lower bound,
+and \(\nu\) gives an upper bound. Letting the number of particles tend
+to infinity and then \(m\to\infty\) identifies the full-space point-source
+window limit with \(\nu\).
+
+\textbf{Collection at a moving target.} Suppose the domains contain \(w+Q_m\)
+eventually for every fixed \(m\), and \(K\to\infty\) in probability.
+For fixed \(0<\theta_0<\theta_1<1\) and \(T>0\) the error in the variant
+of (R10) tends to zero. Indeed for a fixed success probability and fixed
+threshold the binomial lower-tail probability tends to zero with its
+number of trials. Bound the error first on \(K\ge k\), then send \(k\)
+to infinity. Delete the original input on the right and kill on exit
+from \(w+Q_m\), keeping the incoming options to \(w\) partially restored
+there. The resulting lower bound on every increasing test of a window
+in \(w+Q_m\) depends only on \(m,\theta_0,T\) after translation.
+Take the input limit, then \(\theta_0\uparrow1\) with
+\(\theta_1=(1+\theta_0)/2\). Fixed-graph continuity in \S 4 gives the
+fully restored cube. Send \(T\to\infty\), then \(m\to\infty\).
+The limiting lower bound is the expectation under \(\nu\), which
+is also the upper bound. Inclusion-exclusion gives total variation
+convergence on each finite window. This applies to both the killed
+and full-space fields.
+
+In Q \S \S 2--3 the stopped history has exactly this \(K\). The off-target
+sleepers are dominated by \(\nu\) by applying the preceding stationary
+and domain comparisons to \(V_L\setminus\{w\}\).
+Reading particle walks only at a jump and using independent sleep coins
+gives the same instruction law, since the selected label depends only
+on the past. At any finite stopping history the unused steps remain
+independent, as in \S 1. Thus the comparison used to prove Q (5) does
+not require its local conclusion. Q (5) supplies the collection hypothesis
+above, giving Q (2) by taking subsequences of \(w/L\) in any compact
+subset of Q (1). For the point source, take \(L=k^{1/d}\), the ball
+\(U\) of volume \(1/\rho\) centered at the source, and a smaller
+concentric closed ball. The strict Green calculation in Q \S 5 verifies
+the witness throughout that smaller ball. This gives precisely the
+interior local assertion of L without an inner-radius theorem.
+
+For distinct deterministic centers \(I_L\) in such a compact region,
+the expected fraction of windows differing from a coupled upper field
+of law \(\nu\) is at most the sum over window offsets of the maximal
+one-site deficits. It tends to zero, hence so does the \(L^2\) norm of
+this bounded fraction. For \(\nu\), the empirical pattern variance tends
+to zero if \(|I_L|\to\infty\). At most
+\(|I_L|(2r+1)^d\) ordered center pairs are within sup distance \(r\).
+For all others use (R11), then send \(r\to\infty\).
+This proves the empirical assertion with no shape assumption on \(I_L\).
+
+\section{Identification with the fixation threshold}
+
+Let \(U_V(x)\) count instructions used at \(x\) in a finite box, zero
+outside, for a fixed all-active input restricted to the box. Use common
+stacks. These counts increase with the box and with initial counts.
+Replay any smaller stabilization, postponing exterior particles, and
+use least action from \S 1. Thus \(U(x)=\sup_V U_V(x)\) is well defined.
+Almost surely every direction occurs infinitely often at each site.
+Consequently divergence at one site implies divergence at every neighbor,
+since the latter receives arbitrarily many arrivals and ends with at
+most one particle. For iid Poisson input of mean \(u\), translation
+ergodicity of the input and stacks gives a zero-one alternative.
+Monotone coupling in \(u\) gives the threshold
+\[
+\zeta_c=\inf\{u\ge0:\Pr_u(U(0)=\infty)=1\}.
+\]
+
+\textbf{Continuous time.} To verify this convention, attach independent clocks
+of rate \(1+\lambda\) at each site, one per positive integer rank. At
+a ring of rank \(j\), consume the next instruction if at least \(j\)
+particles are active there. Ineffective sleeps have no effect on the
+physical process. Cumulative counts through each time increase with
+the box. At a hypothetical first excess, the two local counts just
+before that ring agree. The larger box has received at least as many
+arrivals there. Advancing arrivals shows that it too accepts the ring.
+
+In each finite box the same occupation process can be run with independent
+particle jump clocks of rate one, ignored during sleep. A particle reaching
+\(x\) by time \(T\) from \(y\) has had at least \(|y-x|_1\) jump rings.
+For translation-invariant input of finite mean \(u\), this bounds the
+expected maximum population at \(x\) through \(T\) by
+\[
+C_T=u\sum_{y\in\mathbb Z^d}\Pr\{\operatorname{Poisson}(T)\ge |y|_1\}
+ <\infty .
+\]
+By integrating the clock rates the expected instruction count there
+is at most \((1+\lambda)TC_T\). The monotone box limit is finite.
+Every relevant rank at \(x\) is bounded by its initial population plus
+the sum of the neighboring limiting counts through \(T\). Only finitely
+many such rings occur. At each ring the bounded integer counts stabilize
+as boxes grow. Applying this also at neighbors gives exact eventual
+agreement of histories on each finite window and bounded time interval.
+The resulting continuous-time process has total counts \(U\), since
+the suprema over boxes and integer times commute. Finite counts give
+local fixation and infinite counts give infinitely many jump visits.
+
+\textbf{Mean conservation in the finite-count case.} Suppose \(U\) is almost
+surely finite at each site for a translation-invariant all-active input
+of finite mean \(u\), independent of the stacks. The terminal bits in
+increasing boxes stabilize locally, since counts at each site and its
+neighbors do. These bits can also be obtained by synchronous rounds.
+Use one instruction at each active site and deliver all arrivals at
+the end of the round. Any finite space-time window needs only a finite
+initial neighborhood. Within a finite box each round can be serialized
+by advancing arrivals, so its counts are bounded by \(U\) in the limit.
+As limiting round counts are locally finite, each site eventually
+stabilizes. These counts dominate every finite-box stabilization by
+first excess, using all arrivals from the limiting neighbor counts
+as local budgets. They therefore equal \(U\).
+
+Give every initial label an independent infinite walk, with labels
+specified by the starting site and the rank there. Choose the jumping
+particle by a translation-covariant rule among those active at the
+start of the round, for instance by lexicographic order of the labels.
+Use its next walk step and independent sleep coins. Conditional on
+the past, the unlabelled evolution has just the stack law.
+
+Fix a rank \(j\), supplying independent walks even for absent labels.
+Let \(a\) be the probability that rank \(j\) at zero exists and jumps
+infinitely often. Let \(N_k\) count all such infinite-jump labels
+of rank \(j\) whose \(k\)-th jump ends at zero. Summing over starting
+sites by translation invariance gives \(E N_k=a\). The total number
+of prescribed rank-\(j\) walks at zero on step \(k\) has expectation
+one and second moment at most two, by independence. It dominates \(N_k\).
+Cauchy--Schwarz gives \(\Pr(N_k>0)\ge a^2/2\). Yet \(N_k\) eventually
+vanishes almost surely, by finiteness of arrivals at zero. Hence \(a=0\).
+Countability now gives settlement of every particle. Summing over
+labels and final displacements by translation invariance yields mean
+terminal occupancy \(u\).
+
+\textbf{Infinite counts.} For any translation-invariant all-active input of
+finite mean \(u\), the terminal laws in increasing boxes have local
+limits by \S \S 3--5. This also holds with any fixed finite additional
+list of active particles. Write \(p\) for the limit without that list.
+It is translation invariant and dominated by \(\nu\). Its density is
+at most \(u\). Indeed exiting particles are lost in finite boxes, and
+the mean fraction of occupied sites in cubes tends to its limiting
+one-site probability by the interior comparison of \S 5.
+
+Suppose \(U=\infty\) almost surely. Fix an observation site \(w\).
+Keep all except one entry of an extra list fixed. Let \(p_V\) be the
+box law with just those fixed entries added. The dependence of the
+remaining addition on its position \(i\) satisfies, for interior \(i\),
+\[
+\begin{aligned}
+ \left|\left\langle\eta_w,\Big(x_i-\tfrac1{2d}\sum_{j\sim i}x_j\Big)
+                            p_V\right\rangle\right|
+ &=|\langle\eta_w,(x_i-m_i)E_i D_i p_V\rangle|\\
+ &\le\|D_i p_V\|_1=\Pr(i\text{ is unvisited})\longrightarrow 0 .
+ \end{aligned} \tag{R12}
+\]
+Here \((x_i-m_i)A_i=0\), \(D_i p_V\ge0\), and \(x_i,m_i\) are stochastic.
+An unvisited site has zero instruction count, and adding the fixed
+entries only increases counts. Thus the limiting occupancy probability
+is bounded harmonic in each list position separately.
+
+Every bounded harmonic function on this lattice is constant. Use
+half-lazy walks from adjacent sites. In the coordinate of separation
+pair each signed move of either walk with a hold of the other, each
+of these four events having probability \(1/(4d)\). Share the moves
+in all other coordinates and the remaining holds. The difference
+hits zero almost surely by one-dimensional recurrence. Couple identically
+thereafter. Boundedness and harmonicity give equal initial values.
+
+By translation invariance, the increase of the one-site probability
+from adding the list is now independent of \(w\) too. It is nonnegative
+by \S 3 and its sum over \(w\) is at most the length of the list. Indeed
+on common stacks the increased counts cannot decrease the number
+of exits. Apply conservation in each finite box, take expectations
+and pass to the limit by Fatou. The constant increase must be zero.
+Ordered coupling gives equality of the entire limiting local laws.
+Adding one active at each site of a finite set \(B\) gives a law
+dominating \(\pi_B\) by \S \S 3--5. Letting \(B\) grow shows \(p=\nu\).
+
+In particular, for Poisson input \(u<\zeta_c\) we have \(u\le\rho\)
+by mean conservation. For \(u>\zeta_c\) we have \(\rho\le u\) by
+the infinite-count result. This proves
+\[
+0<s\le \rho=\zeta_c<1 .                           \tag{R13}
+\]
+Only strictness of the last inequality uses an external ARW theorem,
+Asselah, Forien and Gaudilli\`ere, *The critical density for activated
+random walks is always less than 1*, arXiv:2210.04779v2, Theorem 1.1.
+Their \S 1.1 defines the threshold via the same Poisson input and
+continuous-time visits. The two comparisons need no choice of phase
+at equality. Indeed any stationary all-active input of mean \(\rho\)
+with either almost sure alternative above has limiting law \(\nu\),
+since in the finite-count case the ordered laws have equal marginals.
+
+\section{General input with no quadrature hypothesis}
+
+Take the scaling and assumptions of Q \S 1. Thus
+\(\sigma_L=L^{-d}\sum_x\xi_L(x)\delta_{x/L}\) converges weakly with
+total mass to a finite positive measure \(\sigma\). The counts are
+deterministic, finite in total and initially active. Put
+\(\mu_L=L^{-d}\sum_x S_L(x)\delta_{x/L}\) for the full-space output.
+Use exactly the open set \({\cal O}={\cal O}(\sigma)\) in Q (1), taking
+all bounded smooth open sets as possible witnesses. We prove
+\[
+\begin{aligned}
+ T\sigma&=\rho\mathbf1_{\mathcal O}\,dx+\mathbf1_{{\mathcal O}^c}\sigma,
+ \qquad 0\le T\sigma\le\rho\,dx,\qquad \|T\sigma\|=\|\sigma\|,\\
+ \mu_L&\ \Longrightarrow\ T\sigma\quad\text{in probability}.
+ \end{aligned} \tag{R14}
+\]
+Here \(\|\cdot\|\) is mass for positive measures and total variation
+mass for signed measures. For each bounded continuous test convergence
+also holds in \(L^2\), with either point evaluations or cell averages.
+In particular the source may have unbounded support or a singular part.
+A critical plateau may have no strict witness. No assertion of local
+equilibrium at each specified site of such a plateau is needed.
+
+\subsection{7.1. A box estimate}
+
+Write \(f\) for the density of the absolutely continuous part of
+\(\sigma\). For any bounded open box \(B\) we have
+\[
+\liminf_{\Pr}\mu_L(B)\ge \int_B\min(f,\rho)\,dx .            \tag{R15}
+\]
+The notation means the probability of falling below the right side by
+any fixed positive amount tends to zero.
+
+For \(\epsilon>0\), add deterministic particles with limiting measure
+\(\mathbf1_B[(\rho-f)_++\epsilon]\,dx\). Finite atomic approximation,
+rounding locations to the lattice and masses to multiples of \(L^{-d}\),
+and then a diagonal choice give such lists. Every point of \(B\) has a
+strict witness for the augmented source, using a ball about it within
+\(B\). By Q (2) and the empirical assertion proved in \S 5, the augmented
+output mass on \(B\) tends to \(\rho|B|\) in probability. Use inner boxes
+and bound the remaining strip by its scaled number of sites.
+
+Couple the \textbf{entire} terminal fields in increasing order by \S 5.
+The increase on \(B\) is at most the increase on the whole lattice,
+which is exactly the deterministic added mass by conservation. This
+pathwise bound gives (R15) with error \(\epsilon|B|\), then let
+\(\epsilon\downarrow0\). A bound only on the expected increase would
+not justify this argument for a fixed positive added mass.
+
+\subsection{7.2. Partial balayage for compact sources}
+
+First assume \(\sigma\) has compact support and mass \(M>0\). For
+\(\mathcal L=-\Delta/(2d)\) use the fundamental solution
+\[
+F(x)=\begin{cases}
+ -|x|,&d=1,\\
+ -(2/\pi)\log|x|,&d=2,\\
+ 2|x|^{2-d}/((d-2)\omega_d),&d\ge3,
+ \end{cases}
+\]
+where \(\omega_d\) is the unit ball volume. The radial flux gives
+\({\cal L}F=\delta_0\), with a derivative jump in dimension one.
+Take the limiting value at the pole. Smooth \(\sigma\) to \(f_j\,dx\)
+using one nonnegative smooth radial probability density supported
+in the unit ball, rescaled to radius \(1/j\). Write
+\(P=F*\sigma,\ P_j=F*f_j\). Then \(P_j\uparrow P\) pointwise.
+The spherical average of the radial kernel at distance \(r\) and
+averaging radius \(h\) is \(F(\max(r,h))\) in radial notation.
+This follows by harmonic averaging outside the sphere and radial
+harmonicity inside, or by direct averaging in dimension one. The
+possible negative values are bounded below locally on these supports.
+
+Choose a common source ball \(B(0,a)\). For fixed \(j\) take
+\(H>\rho\) dominating \(f_j\), and put \(b=a(H/\rho)^{1/d}\).
+The nonnegative compactly supported \(C^1\) function
+\[
+W(x)=2\int_{\min(|x|,b)}^b
+           s^{1-d}\big(H\min(s,a)^d-\rho s^d\big)\,ds
+\]
+satisfies \({\cal L}W=H\mathbf1_{B(0,a)}-\rho\mathbf1_{B(0,b)}\)
+by radial differentiation. Put \(h_\epsilon(t)=\min(1,\max(0,t/\epsilon))\),
+\(H_\epsilon(t)=\int_0^t h_\epsilon(s)\,ds\).
+Minimize over \(H^1_0(B(0,2b))\) the functional
+\[
+\int_{B(0,2b)}\left(\frac{|\nabla v|^2}{4d}-f_jv+\rho H_\epsilon(v)\right)dx .
+\]
+Poincar\'e's inequality gives coercivity. Convexity and the midpoint
+identity for the quadratic part make a minimizing sequence Cauchy.
+Continuity gives a minimizer \(v_\epsilon\), satisfying
+\({\cal L}v_\epsilon=f_j-\rho h_\epsilon(v_\epsilon)\).
+Testing with the negative part, then testing the difference from
+the equation for \(W\) with \((v_\epsilon-W-\epsilon)_+\), gives
+\(0\le v_\epsilon\le W+\epsilon\). In the upper test the absorption
+equals \(\rho\) on its positive set. The same comparison of two
+equations gives \(v_{\epsilon'}\le v_\epsilon\) for
+\(0<\epsilon'<\epsilon\).
+
+Let \(\epsilon\downarrow0\) through a sequence. Dominated convergence
+gives an \(L^2\) limit \(u_j\), and the absorption has a subsequential
+weak \(L^2\) limit \(m_j\). Thus
+\[
+0\le u_j\le W,\quad {\cal L}u_j=f_j-m_j,\quad
+ 0\le m_j\le\rho,\quad m_j=\rho\ \text{a.e. on }\{u_j>0\}.
+\]
+The last assertion follows from pointwise saturation on that set.
+The equation forces \(m_j=0\) outside the closed \(b\)-ball, so
+zero extension preserves the equation. Testing by a cutoff equal
+to one near the supports gives \(\int m_j=M\). Transferring derivatives
+from the compactly supported \(u_j\) gives
+\(u_j=F*{\cal L}u_j=P_j-F*m_j\). This representative is \(C^1\)
+because \(F,\nabla F\) are locally integrable and the densities are
+bounded with compact support.
+
+In fact the supports are bounded independently of \(j\). Outside
+\(B(0,a+1)\), \(|\nabla P_j|\le C_d M\), and everywhere
+\(|\nabla(F*m_j)|\le C_d(M+\rho)\) by splitting at distance one.
+If \(u_j(x)>0\) and \(|x|>2(a+1)\), then
+\(u_j(y)-\rho|y-x|^2\) is harmonic in
+\(B(x,|x|/2)\cap\{u_j>0\}\). It is nonpositive on the zero-set
+part of its boundary. The maximum principle gives a point on the
+sphere with \(u_j(y)\ge u_j(x)+\rho |x|^2/4\). The gradient bound
+along the segment limits this gain to \(C_d(M+\rho)|x|/2\).
+This confines all \(u_j\), hence all \(m_j\) by the equation.
+
+Take a subsequence \(m_j\,dx\Rightarrow m\). Then \(0\le m\le\rho\,dx\)
+and \(\|m\|=M\). Truncation near the pole with the uniform density
+bound gives pointwise convergence of \(F*m_j\) to \(F*m\), locally
+uniform by the gradient bound. We obtain a nonnegative lower
+semicontinuous compactly supported representative
+\[
+u=P-F*m=\lim_j u_j,\qquad {\cal L}u=\sigma-m,\qquad
+    \Omega=\{u>0\}.
+\]
+Each compact subset of \(\Omega\) eventually lies in \(\{u_j>0\}\).
+Indeed the increasing open superlevel sets of \(P_j-F*m\) at a
+sufficiently small positive threshold cover that compact set, and the
+other potential converges uniformly there. Thus \(m=\rho\,dx\) on \(\Omega\).
+
+\subsection{7.3. Contact points and strict witnesses}
+
+Write \(Z=\{u=0\}\). For \(z\in Z\) we have
+\[
+\int_{B(z,r)}u\,dx\le C_d\rho r^{d+2},
+       \qquad \sigma(B(z,r))\le C_d\rho r^d .                      \tag{R16}
+\]
+For the first bound apply the mean inequality to
+\(u_j(x)-\rho|x-z|^2\), superharmonic by its equation, then Fatou.
+For the second test \({\cal L}u=\sigma-m\) by a smooth cutoff equal
+to one on the ball, supported on the doubled ball, between zero and
+one with second derivatives bounded by \(C_dr^{-2}\). In particular
+\(\sigma|_Z\) is absolutely continuous, since a cover of a null subset
+of \(Z\) by balls can be recentered there at most doubling the radii.
+
+At Lebesgue almost every \(z\in Z\), the set \(Z\) has density one
+and \(r^{-d}(\sigma-m)(z+r\,\cdot)\) converges locally weakly to a
+constant density by differentiation of measures. Put \(v_r(x)=r^{-2}u(z+rx)\).
+By (R16), on \(B(0,2)\) the \(L^1\) norms of \(v_r\) and total variation
+masses of \({\cal L}v_r\) are bounded uniformly. To see uniform
+integrability on \(B(0,1)\), subtract
+\(F*(\mathbf1_{B(0,2)}{\cal L}v_r)\). These potentials are uniformly
+integrable on \(B(0,2)\) by absolute continuity of the integral of
+\(|F|\) on \(B(0,4)\), applied to translates of a small set.
+The remainder is harmonic with bounded \(L^1\) norm, hence bounded
+on the unit ball. Density one gives \(v_r\to0\) in measure, hence
+in \(L^1\) on that ball. Thus \({\cal L}v_r\) tends to zero there
+in distributions. Since it is exactly the rescaled signed measure
+above, the limiting density vanishes. This proves \(m|_Z=\sigma|_Z\).
+
+We now show \(\Omega={\cal O}\) pointwise, including at poles.
+For each smooth bounded \(U\ni y\) the Dirichlet representation gives
+\[
+\int_U G_U(y,x)(f_j(x)-\rho)\,dx
+       \le u_j(y)-E_yu_j(X_{\tau_U})\le u_j(y).
+\]
+Here \(X\) has generator \(-{\cal L}\). One may mollify the global
+equation and pass to the limit using continuity of \(u_j\) and bounded
+densities against the integrable Green kernel. Lower semicontinuity
+of the zero-extended nonnegative kernel and weak convergence of \(f_j\,dx\)
+give \(\int G_U(y,x)\,d\sigma(x)-\rho e_U(y)\le u(y)\).
+
+For the converse, enclose the supports strictly inside a ball \(C\).
+For any bounded open \(U\) and \(x,y\in U\), use
+\[
+G_U(y,x)=F(y-x)-E_y F(X_{\tau_U}-x).
+\]
+This follows by the Dirichlet formula on smooth sets and then by
+smooth increasing inner exhaustion. Exit times increase to \(\tau_U\)
+by path continuity. The exit locations stay uniformly away from a fixed
+interior pole once its neighborhood lies in the exhaustion. The formula
+holds with extended diagonal values. Integrating it for \(C\) gives
+\(u(y)=\int_\Omega G_C(y,x)\,d(\sigma-m)(x)\), since \(u=0\) on
+\(\partial C\) and the measures agree on \(Z\).
+For \(x,y\in\Omega\), the strong Markov property gives
+\[
+G_C(y,x)=G_\Omega(y,x)+E_yG_C(X_{\tau_\Omega},x).
+\]
+Integrate separately against \(\sigma|_\Omega\) and \(m|_\Omega\).
+At every exit location in \(Z\) the two integrals against the last
+kernel agree. Both are bounded by \(\rho\sup_C e_C\) via the integral
+against \(m\). Thus no subtraction of infinite exit terms occurs.
+Consequently
+\[
+u(y)=\int_\Omega G_\Omega(y,x)\,d\sigma(x)-\rho e_\Omega(y)>0
+                   \qquad (y\in\Omega).
+\]
+Monotone convergence in a smooth inner exhaustion gives a strict
+witness for every such \(y\). This proves the claimed equality and
+identifies \(m\) by the first line of (R14), independently of the
+subsequence.
+
+\subsection{7.4. Convergence and arbitrary finite measures}
+
+For compact sources, take any open \(G\) and all disjoint interiors
+of dyadic cubes of side \(2^{-k}\) with closures inside
+\(G\cap(-k,k)^d\). On cubes whose closures are also in \({\cal O}\),
+use the empirical theorem of \S 5 to obtain limiting mass \(\rho\)
+times volume. Elsewhere use (R15). These lower bounds in probability
+add for the finite family at fixed \(k\). The deterministic sums tend
+to \(m(G)\) by dominated convergence. Grid boundaries have zero
+\(m\)-mass, and almost every point of \({\cal O}\cap G\) eventually
+lies in a cube of the first kind. Off \({\cal O}\) the density of
+\(m\) equals \(f\le\rho\) almost everywhere, and throughout space
+\(\min(f,\rho)\) is bounded above by the density of \(m\).
+Therefore \(\liminf_{\Pr}\mu_L(G)\ge m(G)\).
+The total masses converge deterministically to \(M\), so complements
+give upper bounds on closed sets. This yields convergence on each box,
+also in \(L^2\) by boundedness. The case \(M=0\) follows directly.
+
+Order of compact sources implies order of the corresponding \(T\sigma\).
+Indeed the strict sets are nested, the larger output is saturated on
+its strict set, and outside it both sources are unchanged. Comparing
+two sources to their common part, defined by the smaller of their
+densities relative to their sum, gives by mass conservation
+\[
+\|T\sigma-T\sigma'\|\le\|\sigma-\sigma'\| .          \tag{R17}
+\]
+For general finite \(\sigma\) restrict to growing balls of radii \(R\)
+with zero boundary mass. The outputs for the restrictions increase
+to their unique total variation limit by (R17). It has the original
+mass. Their strict sets exhaust \({\cal O}(\sigma)\), since every
+bounded witness eventually lies in the truncation ball. Thus the
+same formula (R14) and contraction (R17) hold in general.
+
+Restrict the lattice inputs to \(|x|<LR\) at these continuity radii.
+They converge in the required scaling to the restricted sources.
+The full ordered coupling in \S 5 gives total variation mass of the
+difference of outputs exactly equal to the discarded scaled mass,
+which tends to \(\sigma(\{|x|\ge R\})\). Take the input limit first
+and then \(R\to\infty\). This proves convergence on boxes in general.
+Finitely many small boxes inside a large cube approximate any bounded
+continuous test by uniform continuity there, also for cell averages.
+The residual outside the cube has arbitrarily small limiting mass.
+The same approximation works uniformly over tests bounded by one
+with Lipschitz constant at most one. This proves the weak convergence
+in probability and the stated \(L^2\) convergence.
+
+In particular \(T\sigma=\sigma\) whenever \(\sigma\le\rho\,dx\).
+If random input is independent of the stacks and converges under this
+scaling in probability to a deterministic finite measure, the conclusion
+in probability follows by conditioning along almost surely convergent
+subsequences. Uniform integrability of squared total masses suffices
+for the corresponding \(L^2\) conclusion.
+
+\part{From the Point-Source Sleeper Measure to the Visited Set}
+This self-contained supplement identifies the point-source aggregate density for PC-7377 (\texttt{PROOF.md}). Let \(d\ge1\) and
+\(0<\lambda<\infty\). Use rate-one simple symmetric walks, with sleep
+rate \(\lambda\) for a lone active particle. Start with finitely many
+active particles and no sleepers. Write \(\mathcal V\) for the set
+ever visited, including the starting sites, and \(S\) for the terminal
+sleeper set. Write \(B(z,r)\) for a \textbf{closed} Euclidean lattice ball
+and \(\omega_d\) for the volume of the continuum unit ball.
+
+\section{Statements and logical order}
+
+For \(n\) particles at zero put
+\[
+L=n^{1/d},\qquad b=(\rho\omega_d)^{-1/d},\qquad R=bL .
+\]
+We use the point-source specialization of the quadrature argument,
+with \(\rho\) the density of the wired bulk law. In particular we
+do not assume any identification of \(\rho\) with a growth density.
+The input is weak convergence in probability of
+\[
+L^{-d}\sum_{x\in S}\delta_{x/L}
+       \ \longrightarrow\ \rho\,\mathbf1_{\{|z|<b\}}\,dz.                 \tag{D1}
+\]
+Indeed, take the single atom \(\sigma=\delta_0\) in (1)--(3) of
+the quadrature proof. In the continuum ball \(U=\{|z|<b\}\)
+the radial derivative of \(G_U(z,0)-\rho e_U(z)\) at \(0<r<b\)
+equals \(2\rho r-2r^{1-d}/\omega_d<0\). This follows from radial
+flux for \(-\Delta/(2d)\) and \(e_U(z)=b^2-|z|^2\). The excess
+vanishes at \(b\) and is strictly positive inside, with the inward
+limit at zero, possibly infinite. The ball has mass one at density
+\(\rho\). These facts suffice for (3), before any shape assertion.
+
+We prove a local estimate independently of (D1). Constants
+\(c,C,\alpha>0\) depend only on \(d,\lambda\). For \textbf{any} finite
+active input and any ball \(B(z,r)\) free of input, \(r\ge1\),
+\[
+\Pr\{z\in\mathcal V,\ |S\cap B(z,r)|\le\alpha r^d\}
+                           \le C e^{-cr}.                                 \tag{D2}
+\]
+This holds also with killing upon exit from any finite box containing
+that ball and the input. If every source lies in \(B(0,a)\) then
+\[
+\Pr\{\mathcal V\not\subset B(0,a+2r),\
+                |S\setminus B(0,a)|\le\alpha r^d\}
+       \le C(1+a+r)^{d-1}e^{-cr}.                                        \tag{D3}
+\]
+For the finite-box version of (D3) one may require that the box contain
+\(B(0,a+3r+1)\).
+
+For the point source let \(V=\{x\in\mathbb Z^d: |x|<R\}\) and
+\(D=B(0,(1-\epsilon)R)\), where \(0<\epsilon<1\).
+Let \(J(y)\) count departures by jumps from \(y\), including an exit
+jump. In a separate experiment for each \(y\) kill on exit from \(V\)
+and set aside all particles reaching \(y\), including any initially
+there. Let \(K(y)\) count the particles set aside. With a constant
+\(c_\epsilon>0\),
+\[
+\Pr\{\min_{y\in D}J(y)\ge c_\epsilon L^2\}\longrightarrow1,
  \qquad
- \partial_t F=(x_w-I)F.                                           \tag{3}
-\end{equation}
-The first follows by summing the single-option derivatives in PROOF (8). Each option has the same return site, and the individual kill counts sum to \(N\). The derivative in the Poisson parameter follows by differentiating its series and using commutation of active additions. With \(q\) fixed original particles and \(j\) extra ones, the first derivative has norm at most \(2(q+j)/(1-\theta)\). The Poisson sums and their derivatives therefore converge uniformly on compact subsets with \(\theta<1\) and bounded \(t\).
+ \sup_{y\in D}\Pr\{K(y)<c_\epsilon L\}\longrightarrow0 .                    \tag{D4}
+\]
+The first assertion holds both for killing on exit from \(V\) and for
+the full lattice. Only the first assertion is needed for the inner
+radius. The second records the uniform one-target version.
 
-Take \(0<\theta_0<\theta_1<1,\ T>0\), put \(a=T/(\theta_1-\theta_0)\) and \(t(\theta)=a(\theta_1-\theta)\). For every increasing test \(0\le H\le1\),
-\begin{equation}
- \langle H,F(\theta_1,0)\rangle
-  \ \ge\ \langle H,F(\theta_0,T)\rangle
-           -T\sup_{\theta_0\le\theta\le\theta_1}
-                                \Pr_{\theta,t(\theta)}\{N<a\}.     \tag{4}
-\end{equation}
-Indeed the derivative along this curve equals
-\begin{equation*}
- (x_w-I) E_{\theta,t(\theta)}
-     \left[\left(\frac{N}{1-\theta}-a\right)e_S\right].
-\end{equation*}
-The positive part of the scalar weight is nondecreasing in \(N\), so its contribution pairs nonnegatively by (2). The negative part costs at most \(a\Pr\{N<a\}\), because one addition changes an expectation of \(H\) by at most one in absolute value. Integration gives (4). This comparison uses purely active inputs throughout. It does not assume that adding a particle to an arbitrary initial sleeper configuration increases its terminal law.
+Consequently on the full lattice
+\[
+\Pr\{D\subset\mathcal V\subset B(0,(1+\epsilon)R)\}\longrightarrow1,
+ \qquad \frac{n}{|\mathcal V|}\longrightarrow \rho
+                 \quad\text{in probability and in every finite }L^p,
+                 \quad p\ge1 .                                          \tag{D5}
+\]
+This includes both endpoints in dimension one. It identifies the
+constant \(\zeta_a\) appearing in the two questions. A quantitative
+higher-dimensional shape theorem was also given in PC-7374, issue
+\#5294. We do not use it here.
 
-\section{A moving window}
+\section{Marked addition and the first visit to a site}
 
-Use (4) on \(V\) with all directed options leading to \(w\) designated. First take \(w\ne0\). In the experiment where all those options kill and no particles are added at \(w\), their kill count has exactly the law of \(K(w)\) from INNER. Attach independent uniform variables to those instructions without exposing them in this experiment. In the \((\theta,t)\) experiment replay this entire stabilization, keeping the extra particles and all arrivals at \(w\) unprocessed. All used instructions are legal, as the counts outside \(w\) evolve identically. Thus the final \(N\) counts at least the kills among the \(K(w)\) initial encounters. Given the original run, their number has distribution \({\rm Binomial}(K(w),1-\theta)\).
+A finite box here may be any finite subset of the lattice with
+killing on exit, including a discrete Euclidean ball. In such a box,
+let \(N\) count all traversals separately on each
+directed edge, including labeled exits. The following coupling compares
+the \textbf{laws} of the outputs \((S,N)\) and \((S',N')\) before and after
+adding one more active particle at \(i\). Given the old output, start a
+walk at \(i\) with a fresh independent full simple-walk path. It can
+stop at a vacant site to put one sleeper there, or stop at the exit.
+Its edge counts are exactly \(N'-N\), and that one insertion, if any,
+is the only change to \(S\). Thus for any window \(B\) in the box,
+\[
+\Pr\{S'\cap B\ne S\cap B\mid S,N\}
+       \le \Pr_i\{\text{free walk hits } B \text{ before exit}\}.          \tag{D6}
+\]
+The stopping rule uses fresh uniforms and the prefix so far.
+At any site never visited in the \textbf{old} output, its conditional
+probability of stopping there, before taking the next step, is exactly
+\(s=\lambda/(1+\lambda)\).
 
-For fixed \(\theta_0,\theta_1,T\), the error in (4) therefore tends to zero uniformly over \(w\in D\setminus\{0\}\), by INNER (1) and \(1-\theta\ge1-\theta_1>0\). The original wired law dominates \(F(\theta_1,0)\) by edge restoration. The latter law dominates the law \(F(\theta_0,T)\) up to the error of (4) for each increasing test.
+Here are details of the extension of the finite comparison in
+Supporting Restoration Supplement (R1)--(R6) that supplies this stopping rule.
+Give each directed edge \(e\) its own variable \(y_e\), multiplying
+each trajectory weight by \(y^N=\prod_e y_e^{N_e}\). Stabilization
+uses the ordinary independent site instructions. With fixed stacks,
+the number of instructions used at every site is the same for any
+legal stabilizing order, hence so is \(N\). Indeed an arrival can
+move before a legal local instruction without changing the resulting
+state. With the order \(0<\mathrm{sleep}<1<2<\cdots\) the local maps
+are increasing on their legal domains. At a first attempted excess
+over stabilizing instruction counts, the site has used the same
+number of instructions with at most the stabilizing arrivals. It must
+be stable, which rules out the excess. Prescribed jumps toward the
+sink give a uniform positive chance of termination in boundedly many
+steps at fixed input and box. Earlier additions can be brought to
+the start, with unused stacks fresh at every finite stopping history.
 
-For a lower bound on \(F(\theta_0,T)\), discard all particles at zero, restrict to \(w+Q_m\), \(Q_m=[-m,m]^d\cap\mathbb Z^d\), and kill on leaving it. For fixed \(m\) this cube lies in \(V\) for all such \(w\) once \(n\) is large. These changes decrease the law by PROOF §§3--5. The resulting law translated back to \(Q_m\) is independent of \(w\) and \(n\), with an initial \({\rm Poisson}(T)\) at its center and incoming options to its center restored with probability \(\theta_0\).
+For a subset \(W\) of the box discard trajectories entering a deleted
+site. For real marks \(0\le y_e\le1\), write \(x_j\) for the marked
+operator adding at \(j\) and stabilizing on \(W\), on column vectors
+indexed by sleeper sets. These operators commute by the preceding
+argument. Put \(t=(1-s)/s\) and
+\[
+m_j=\sum_{e:j\to\dagger}P_e y_e I+
+             \sum_{e:j\to l\in W}P_e y_e x_l,\qquad
+ z_j=(1+t)x_j-tm_j ,
+\]
+where \(P_e=1/(2d)\) and \(\dagger\) denotes a true exit.
+Two active particles force a jump before sleeping, while one
+arrival at a vacancy can sleep immediately. Thus
+\(x_j(x_j-m_j)=0\) and \(z_j\) inserts a sleeper at a vacancy.
+The commutative algebra with these relations identifies with
+the column space by acting on the empty configuration.
+In fact for \(x_H=\prod_{i\in H}x_i\), the equations
+\(x_H x_j=x_H m_j\), \(j\in H\), express the repeated products
+in the squarefree span. The linear system is invertible since
+its transition matrix is bounded entrywise by the transient
+walk restricted to \(H\). Thus the dimension is at most \(2^{|W|}\),
+and the squarefree products of \(z_j\) already give all basis
+vectors.
 
-First let \(n\to\infty\) for each fixed choice. Next let \(\theta_0\uparrow1\) with \(\theta_1=(1+\theta_0)/2\). The finite-cube law converges to the fully restored one by PROOF §4 and bounded convergence over the initial count. Let \(T\to\infty\). The point drive on this cube converges to \(\pi_{Q_m}\) by \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/9749}{Issue \#9749 (PC-10345, Appendix)} §2, since the Poisson count tends to infinity in probability. Finally let \(m\to\infty\). This gives \(\nu_B\) as a uniform lower limit against every increasing test on \(w+B\). At \(w=0\) the same conclusion follows immediately by restricting the original drive of \(n\) particles to \(Q_m\) and taking \(n\to\infty\), then \(m\to\infty\).
+Set \(D_j^W\) equal to substitution \(x_j=0\) into the smaller
+algebra on \(W-j\), leaving the other active variables unchanged.
+This respects the relations. On active inputs it retains exactly
+the trajectories avoiding \(j\), including at the start. Write
+\(E_j\) for extending by vacancy, \(\Pi_{j0},\Pi_{j1}\) for extracting
+the vacant and occupied components and erasing \(j\), respectively.
+Let \(M_j^W\) denote \(m_j\) after substitution. Then
+\[
+D_j=\Pi_{j0}-t M_j\Pi_{j1},\qquad A_j=I-E_jD_j\ge0 .
+\]
+All entries here are absolutely summable power series in the marks.
+Indeed the stabilization matrices have nonnegative coefficients
+and column sums at most one at unit marks. Finite sums, products
+and scalar multiples preserve absolute summability. Thus identities
+of these matrices for all real marks in the open cube hold
+coefficientwise. From now on all inequalities are coefficientwise,
+including the sleeper coordinate.
 
-Both the wired and full-space laws are dominated on each window by \(\nu\). The full-space law dominates the wired law. The resulting bounds give (1), e.g. by inclusion-exclusion over the finitely many all-occupied subpatterns.
+The cone \(r\ge0,\ D_j r\ge0\) for every \(j\) contains every
+active-input law and is preserved by \(A_k\). To check this,
+\(D_k A_k=0\), and for \(j\ne k\)
+\[
+D_j^W A_k^W=A_k^{W-j}D_j^W+
+ t\big(M_j^W E_k^{W-j}-E_k^{W-j}M_j^{W-k}\big)\Pi_{j1}^{W-k}D_k^W .
+\]
+This follows by commuting the substitutions and expanding
+\(D_j^W E_k^W\). The difference in parentheses counts trajectories
+of a jump from \(j\) and subsequent stabilization that avoid \(j\)
+but visit \(k\), initially vacant. Even the traversal counts
+agree on the common trajectories. It follows that
+\(T_j=I-s E_jD_j=(1-s)I+sA_j\) preserves the cone, and
+\(0\le s E_jD_j r\le s r\) there. The kernel of substitution is
+the ideal generated by \(x_j\), since the quotient by \(x_j\)
+is exactly the smaller algebra. Thus \((x_j-m_j)A_j=0\),
+giving the identity
+\[
+x_j r=s z_j E_jD_j r + m_j T_j r.                    \tag{D7}
+\]
 
-\section{Interior mass and the shape theorem}
+Start with \(r\) equal to the marked old law. Keep its sampled
+output \(a=(S,N)\) fixed. At the current site \(j\) stop and add
+a sleeper with probability \((s E_jD_jr)(a)/r(a)\), where
+evaluation at \(a\) means coefficient extraction. Only positive
+denominators occur with positive probability. Otherwise replace
+\(r\) by \(T_j r\) and take the next independent walk step.
+Exit ends the procedure. For a fixed surviving prefix, the
+mass of each old output is its current coefficient times the
+product of the step probabilities, by subtraction at each test.
+In (D7) the first term inserts at a vacancy. The second records
+the next traversal and continues this recursion. The unexpanded
+mass after \(k\) steps is at most the free survival probability,
+which tends to zero. Thus (D7) gives exactly the asserted new
+joint law and proves (D6).
 
-Let \(A_n\subset D\) be deterministic with \(|A_n|\to\infty\). Couple the final sleeper field on \(A_n\) below a field \(f\) of law \(\nu\). The expected fraction of differing sites tends to zero by the uniform single-site case of (1). The fraction of occupied sites of \(f\) in \(A_n\) converges to \(\rho\) in \(L^2\) by mixing, as in LIMITS §1. Hence the empirical sleeper fraction in \(A_n\) converges to \(\rho\) in \(L^2\) as well.
+A site \(j\) unvisited in the old output is vacant and has no
+old departure. Every term of \(M_j\) contains a marked departure
+from \(j\), so its correction has zero coefficient at \(a\).
+This gives the exact probability \(s\), even if the current walk
+has already been at \(j\) on its own prefix.
 
-In full space, the total sleeper mass is \(n\). The mass of \(D\) divided by \(n\) tends in probability to \((1-\epsilon)^d\) by lattice volume comparison. Taking arbitrarily small fixed \(\epsilon>0\) shows that the mass outside the radius \(R\) ball is \(o_{\Pr}(n)\). Thus the outer-boundary estimate (4) yields the upper radius \((1+\epsilon)R\) with probability tending to one. INNER gives the lower radius \((1-\epsilon)R\) with the same limiting probability. For volume tolerances \(1\pm\delta\) choose \(\epsilon>0\) strictly smaller than both \(1-(1-\delta)^{1/d}\) and \((1+\delta)^{1/d}-1\). This proves the point-source statement of PC-007374 and PC-001137 with \(\zeta_a=\rho=\zeta_c\). The stationary assertion of PC-001137 follows from LIMITS §§1 and 4. These are mathematical arguments on paper. They do not certify the Lean checker for PC-001137.
-\part{Supporting Proof: Obstacle Representation of the Quadrature Domain}
+Insert the sources one by one, in a fixed order. The set visited
+is determined by the starting sites and the traversal counts.
+Thus it is the union of the incremental paths inside the box,
+jointly in law with the terminal sleepers. Every success inserts
+a permanent sleeper in this coupling. For a fixed source-free
+set \(F\), let \(A_F=|\mathcal V\cap F|\), \(S_F=|S\cap F|\).
+Assign independent Bernoulli \(s\) trials to successive first visits
+of distinct sites of \(F\), taking them from a preassigned list.
+With \(C_0=4/s\), every integer \(m\ge1\) satisfies
+\[
+\Pr\{ A_F>C_0m,\ S_F\le m\}\le e^{-c_0m}.                       \tag{D8}
+\]
+The event forces at most \(m\) successes in the first
+\(\lfloor C_0m\rfloor\) trials, with mean at least \(3m\).
+A binomial tail bound applies without conditioning on how many
+trials are used.
 
+In dimension one, a hit of \(z\) from outside \(B(z,r)\) entails
+at least \(\lfloor r\rfloor+1\) distinct visits there. Use
+\(m=\lceil\alpha r\rceil\) in (D8), with \(\alpha<1/(2C_0)\).
+This proves (D2) for large \(r\) on the line.
+
+\section{A hit in a source-free ball}
+
+For \(d\ge2\) take \(l(m)=K m^{1/d}\) with a large fixed
+\(K\ge16\). Inside the source-free ball consider a concentric ball
+of radius \(a>2l(m)\). Suppose at most \(C_0m\) of its sites
+were visited by the previous incremental paths. On a first entry
+of the next path into \(B(z,a-l(m))\), the conditional chance
+of inserting a sleeper in \(B(z,a)\) before reaching
+\(B(z,a-2l(m))\) is at least \(p=s/2\). Condition up to the
+entry before testing for sleep there.
+
+In fact, with \(l=l(m)\), the entry site \(x\) satisfies
+\(a-l-1<|x-z|\le a-l\). Its \(l/2\)-ball lies in the outer
+ball and misses the inner one. For a free continuation \(X\)
+from \(x\) and \(k=\lfloor l^2/64\rfloor\),
+\[
+\Pr\{\max_{j\le k}|X_j-x|>l/2\}\le4k/l^2,\qquad
+                  \sup_y\Pr(X_k=y)\le C_d k^{-d/2}.
+\]
+The first inequality is the submartingale bound for the squared
+distance. For the second, integrate the \(k\)-th power of
+\(\big|d^{-1}\sum_j\cos\xi_j\big|\) on the frequency torus.
+It attains one only at zero and the all-\(\pi\) point and has
+quadratic decay there. Thus for large \(K\) the free segment
+stays in the \(l/2\)-ball and ends at a site outside the old
+visited set with probability at least \(1/2\), since the old sites
+there cost at most \(C_0m C_d k^{-d/2}\). On this event an earlier
+stop already succeeds, and on survival the test at the end has
+probability \(s\). The free continuation is independent of the
+future uniforms.
+
+Call each such first entry under the cap on earlier visited sites
+an attempt. A success is a stop as above, so a successful path cannot
+reach the inner ball. For any integer \(M\ge1\), retain the first
+\(M\) attempts, padding missing attempts by successes. The probability
+of more than \((1-p/2)M\) failures is at most \(e^{-c_1 M}\).
+Indeed, conditional on the preceding attempts, first expose the
+history until the next qualifying entry, or the end of all paths.
+The conditional success probability is at least \(p\).
+The iterated exponential moment bound is therefore the same upper
+bound as for the lower tail of a binomial with parameters \(M,p\).
+This argument does not condition on the eventual cap.
+
+Let \(H(a)\) count incremental paths meeting \(B(z,a)\).
+Then \(S_{B(z,a)}\le H(a)\). For large \(r\), set
+\[
+m=\lceil\alpha r^d\rceil,\quad M_0=\lceil4m/p\rceil,\quad
+ a_0=r-l(m),\quad \beta=1-p/2,\quad \delta=1/(4C_0).
+\]
+On \(S_{B(z,r)}\le m\), except for probability at most \(e^{-c_0m}\),
+the cap in the original ball holds by (D8). If \(H(a_0)>M_0\)
+as well, the first \(M_0\) attempts at radius \(r\) have at most
+\(m\) successes. Hence
+\[
+\Pr\{S_{B(z,r)}\le m,\ H(a_0)>M_0\}\le C e^{-cm}.
+\]
+Until \(M_j\le\delta r\), use
+\[
+M_{j+1}=\lfloor\beta M_j\rfloor,\qquad a_{j+1}=a_j-2l(M_j).
+\]
+The total radius loss, including the first step, is at most
+\(K m^{1/d}+2K M_0^{1/d}/(1-\beta^{1/d})\). Choose \(\alpha>0\)
+small enough that this is less than \(r/2\) for all large \(r\).
+Thus every layer is available.
+
+On \(H(a_j)\le M_j\), (D8) bounds the joint event of a violation
+of the cap \(C_0 M_j\) by \(e^{-c_0 M_j}\). With the cap, at
+most \(M_j\) attempts occur, and every path that reaches the
+next ball is a failure. Consequently
+\[
+\Pr\{H(a_j)\le M_j,\ H(a_{j+1})>M_{j+1}\}\le C e^{-c M_j}.
+\]
+At the first index \(J\) with \(M_J\le\delta r\), one has
+\(M_J\ge\beta\delta r-1\), since \(M_0>\delta r\) for large \(r\).
+Apply (D8) once more on \(H(a_J)\le M_J\).
+There are \(O(\log r)\) steps, so outside probability \(C e^{-cr}\)
+the initial small-mass event implies
+\[
+A_{B(z,a_J)}\le C_0 M_J\le r/4,\qquad a_J>r/2 .
+\]
+A path from outside the original ball to \(z\) must visit at least
+\(\lfloor a_J\rfloor+1\) distinct sites in this last ball.
+This contradiction proves (D2). Enlarging \(C\) covers bounded radii.
+
+For a fixed input of \(n\) particles on the full lattice a finite
+stabilization exists almost surely. At a multiply occupied site
+prescribe a jump in the first positive coordinate direction,
+continuing from the destination if it was occupied. Within \(n\)
+steps a vacancy is reached, increasing the number of occupied sites.
+Repeat until all occupied sites are singletons, then prescribe sleep
+to every active singleton. A legal rule trying this has uniformly
+positive chance of completion in each block of \(n^2+n\) instructions.
+Least action as in \S 2 applies to every pair of finite legal runs.
+Boxes with the same instructions therefore agree with a full
+stabilizing run once they contain it. This proves the full-space
+bound, with the same constants. For (D3) a first crossing supplies
+a visited site \(z\) with \(a+2r<|z|\le a+2r+1\).
+Its \(r\)-ball lies outside \(B(0,a)\). Sum (D2) over this
+deterministic shell, which has at most \(C(1+a+r)^{d-1}\)
+sites by comparison with disjoint unit cubes.
+
+\section{A simultaneous bound on the sleeper potential}
+
+Let \(G=(I-P_V)^{-1}\) be the killed discrete simple-walk Green
+matrix in \(V=\{|x|<bL\}\). Count visits before exit, including time
+zero. Its symmetry and the stopped squared-displacement martingale give
+\[
+m_y=\sum_{x\in V}G(x,y)=E_y\tau_V
+       =b^2 L^2-|y|^2+O(L),\qquad
+ g_y=G(y,y)\le d\lceil bL\rceil .                                      \tag{D9}
+\]
+Indeed exit is almost surely finite with finite mean, and the exit
+radius lies in \([bL,bL+1)\). For the diagonal bound project to the
+first coordinate until it reaches \(\pm H\), \(H=\lceil bL\rceil\).
+The expected number of visits to \(y_1\) from \(y_1\) before then is
+\(d(H^2-y_1^2)/H\) by the one-dimensional linear Green function with
+slope drop \(2d\). The projected count dominates the original one.
+
+For the full-space field \(f=\mathbf1_S\), we claim that for every
+\(\eta>0\), with probability tending to one,
+\[
+\sum_{x\in V}G(x,y) f(x)\le \rho m_y+\eta L^2
+                            \quad\text{for every }y\in V .               \tag{D10}
+\]
+Here it is important to smooth on a fixed fraction of the diffusive
+scale \textbf{before} taking a supremum. Write \(p_t\) for the free heat
+kernel with generator \(P-I\). For each fixed \(a>0\),
+\[
+\sup_{z\in V}(p_{aL^2}*f)(z)\le\rho+o_{\Pr}(1).
+\]
+In fact \(L^d p_{aL^2}(x)\) differs uniformly in \(x\) by \(o(1)\)
+from the Gaussian density with covariance \((a/d)I\) at \(x/L\).
+In Fourier inversion rescale the frequencies by \(1/L\). The
+multiplier is
+\(\exp(-aL^2d^{-1}\sum_j(1-\cos(k_j/L)))\) on the rescaled torus.
+After extension by zero it converges in \(L^1\) by Gaussian domination.
+The total rescaled sleeper mass is one. Thus (D1), applied to a finite
+net of translates of that Gaussian and then using uniform continuity
+in the translation, gives the assertion. Each limit integral is at
+most \(\rho\).
+
+The killed heat semigroup \(H_t=\exp(t(P_V-I))\) integrates to \(G\).
+Its integral through \(aL^2\) applied to \(f|_V\) is bounded by \(aL^2\).
+The rest is \(G H_{aL^2}(f|_V)\), bounded by
+\(G[(p_{aL^2}*f)|_V]\) since killing only removes paths. Use (D9)
+and choose \(a<\eta/2\). This proves (D10).
+
+The same bound holds for the field from ordinary stabilization killed
+on leaving \(V\), simultaneously for all \(y\). It also holds for
+the sleeper field in each collection experiment, with a failure
+probability bounded uniformly in the target. Indeed the event of
+violating (D10) is increasing. These laws are dominated on \(V\) by
+the full-space law, by restoring killed jumps as in Supporting Restoration Supplement
+(R8), first inside \(V\), then in growing boxes. In a collection
+experiment away from zero, redirect all options leading to the target
+to the sink. At zero the collection experiment leaves the empty
+field. This comparison uses only active inputs. It requires no union
+over collection experiments.
+
+For clarity, the restoration argument at a single directed option
+can also be read off \S 2. At that option return the particle to its
+destination \(w\) with probability \(\theta\), killing it otherwise.
+Let \(p_\theta(y)\) be the resulting output vector with one variable
+marking the number of these kills. All other marks are set to one.
+At unit marks \(r=\partial_y p_\theta(1)\) belongs to the cone since
+\[
+D_j(1)r=\partial_y[D_j(y)p_\theta(y)]_{y=1}
+                 +t M'_j(1)\Pi_{j1}p_\theta(1)\ge0 .
+\]
+The derivatives are finite since each kill consumes one particle.
+Differentiate trajectory weights at each use of this option. Given
+the past at that decision the return case adds one active at \(w\)
+to the kill case. By commutation and fresh suffixes the difference
+of the terminal laws is \(x_w-I\) applied to the latter law.
+Summation therefore gives
+\(\partial_\theta p_\theta(1)=(x_w-I)r/(1-\theta)\)
+for \(0<\theta<1\), since the kill branch has probability
+\(1-\theta\) upon selection. Prescribed escape paths give geometric
+instruction tails locally uniformly in \(\theta\), including at the
+endpoints. Thus differentiation inside the interval and endpoint
+continuity follow by summing finite trajectories. At unit marks
+(D7) gives ordered insertion for any cone vector by the same recursion,
+normalizing a nonzero vector first. Hence the derivative pairs
+nonnegatively with increasing sleeper tests. This proves the required
+restoration comparison.
+
+\section{Filling the inner ball}
+
+For \(\mu_y=nG(0,y)\) there is a constant \(0<\delta<1/4\) such
+that for all sufficiently large \(n\)
+\[
+(1-\delta)\mu_y\ge \rho m_y+4\delta L^2
+                       \qquad (y\in D).                                  \tag{D11}
+\]
+To see this, on every sequence with \(y/L\to z\),
+\(|z|\le(1-\epsilon)b\), the lower Green estimate (4) of the
+quadrature proof gives
+\(\liminf L^{-2}\mu_y\ge G_U(z,0)\), with the same ball \(U\)
+as in \S 1. In this particular case that estimate follows directly
+by taking the lazy walk with holding probability \(1/2\).
+At step \(\lfloor t L^2\rfloor\), \(t>0\), the free transition
+probability times \(L^d\) tends to the Gaussian density at \(z\)
+with covariance \(tI/(2d)\) by Fourier inversion. Conditional on
+the endpoints the rescaled path converges to the corresponding
+Brownian bridge. On any initial fraction of time strictly below one,
+the ratio of the remaining free transition probability to the
+endpoint probability is bounded and converges on compact scaled
+positions by the same local limit. The invariance principle gives
+the bridge there, and reversal gives tightness up to the final time.
+Staying in the open ball is an open path event. Thus the scaled
+killed transition probability has lower limit at least the killed
+Brownian density. Fatou in \(t\) gives the claimed estimate, since
+both lazy and Brownian time changes multiply Green functions by two.
+This includes the diagonal where \(G_U(0,0)\) can be infinite.
+Now the strict gap from \S 1 has a positive minimum on the compact
+inner ball. Together with (D9) and subsequence compactness this
+gives (D11).
+
+Give each initial label an independent infinite simple-walk path.
+In the killed stabilization reveal the next step of a label only
+when it jumps. Use independent sleep decisions, with the acting
+label chosen using only revealed history. This has the instruction
+law. Conditional on the finite stopped history the unused suffixes
+are independent walks from the stopping sites, by conditioning on
+each possible such history.
+
+For each \(y\), let \(Z_y\) count visits to \(y\) on all the original
+free paths before exit. Let \(U_y\) count the visits on the suffixes
+from terminal sleepers before exit, including their starting sites.
+With \(S'\) the killed terminal sleeper set and \(\mathcal F\) the
+stopped history,
+\[
+J(y)=Z_y-U_y,\qquad E Z_y=\mu_y,\qquad
+ u_y=E[U_y\mid\mathcal F]=\sum_{x\in S'}G(x,y).
+\]
+Every consumed step corresponds to one visit at its departure site.
+In a collection experiment at \(y\), instead \(Z_y=U_y+W_y\), where
+\(W_y\) counts visits on the suffixes from the collected particles.
+Then \(E[W_y\mid\mathcal F]=K(y)g_y\). No step departs from \(y\)
+in this experiment.
+
+A single walk's visit count \(Y\) is zero on a miss and conditionally
+geometric on the positive integers with mean \(g_y\) on a hit.
+Thus, for \(|v|\le1/4\),
+\[
+\log E e^{v(Y-EY)/g_y}\le C v^2 EY/g_y.
+\]
+Indeed the conditional tail of \(Y/g_y\) is bounded by \(e^{1-t}\)
+at \(t\ge0\), so its quadratic exponential remainder is bounded
+by \(C v^2\). Multiply by the hit probability \(EY/g_y\) and use
+\(\log(1+x)\le x\). Independence within each sum and exponential
+Markov bounds with a small fixed parameter of the appropriate
+sign now give, for \(y\in D\),
+\[
+\Pr\{Z_y<(1-\delta)\mu_y\}\le e^{-c L},\qquad
+ \Pr\{U_y>u_y+\delta L^2\mid\mathcal F\}\le e^{-cL}.
+\]
+Here \(g_y\le CL,\ u_y\le m_y\le CL^2,\ \mu_y\ge4\delta L^2\).
+Likewise when \(K(y)g_y\le\delta L^2\),
+\(\Pr\{W_y\ge2\delta L^2\mid\mathcal F\}\le e^{-cL}\).
+
+Take \(\eta=\delta\) in (D10). For ordinary killed stabilization
+apply (D10) once and sum the exponential bounds over \(O(L^d)\)
+targets. By (D11) all the differences \(Z_y-U_y\) are then at
+least \(2\delta L^2\) with probability tending to one. Replay this
+killed stabilization on the full lattice, postponing exterior
+particles. Least action preserves the resulting lower bounds on
+jump counts. For collection use just one target at a time. The
+same estimates force \(W_y\ge2\delta L^2\) with probability tending
+uniformly to one. The last exponential bound forces
+\(K(y)>\delta L^2/g_y\) with the same uniform conclusion.
+This proves (D4).
+
+\section{Identifying the density}
+
+By (D1) the mass outside \(B(0,R)\) is \(o_{\Pr}(n)\). Indeed
+the open continuum ball of radius \(b\) has full limiting mass
+and the total rescaled mass is one. Apply (D3) with \(a=R\)
+and \(r=\epsilon R/2\). This proves the outer inclusion in (D5).
+The inner one follows from (D4). Lattice volume comparison and then
+\(\epsilon\downarrow0\) give \(|\mathcal V|/n\to1/\rho\).
+Since there are \(n\) distinct terminal sleepers,
+\(0<n/|\mathcal V|\le1\), proving the claimed \(L^p\) convergence.
+For prescribed volume tolerances \(1\pm\delta\), choose
+\(\epsilon\) with
+\((1-\epsilon)^d>1-\delta\) and \((1+\epsilon)^d<1+\delta\).
+This changes no probability limit.
+
+\part{Obstacle Solution and Quadrature Domain Characterization}
 This is the deterministic part of PC-007377. Let \(d\ge1\), \(0<\rho<1\), and let \(A\subset\mathbb R^d\) be bounded and open. No boundary regularity is needed in this part. Normalize the positive Laplacian by
-\begin{equation*}
-                        L=-\frac{1}{2d}\Delta .
-\end{equation*}
+\[
+L=-\frac{1}{2d}\Delta .
+\]
 There is a nonnegative compactly supported \(C^1\) function \(u\) such that, with \(\Omega=\{u>0\}\),
-\begin{equation}
- A\subset\Omega,\qquad Lu=\mathbf1_A-\rho\mathbf1_\Omega
+\[
+A\subset\Omega,\qquad Lu=\mathbf1_A-\rho\mathbf1_\Omega
                     \quad\text{in distributions on }\mathbb R^d.    \tag{1}
-\end{equation}
+\]
 The function \(u\) is unique. The bounded open set \(\Omega\) satisfies
-\begin{equation}
- |\Omega|=|A|/\rho,\qquad
+\[
+|\Omega|=|A|/\rho,\qquad
         \int_A v\,dx\ \ge\ \rho\int_\Omega v\,dx                    \tag{2}
-\end{equation}
+\]
 for every integrable superharmonic function \(v\) on \(\Omega\), including signed functions unbounded at its boundary. Any open set of finite volume containing \(A\) up to a null set and satisfying the same quadrature inequality is bounded and agrees with \(\Omega\) up to a null set. The positive set in (1) fixes a pointwise representative.
 
 We use the finite-volume convention in \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/7556}{Issue \#7556}. It is necessary for uniqueness under the test class in \href{https://arxiv.org/abs/2306.01698}{Conjecture 6 of arXiv:2306.01698}. Indeed the whole space admits only the zero integrable superharmonic function up to null sets. For each radius the spherical mean inequality integrates to equality by translation invariance, so the function is distributionally harmonic by taking the small-radius limit. The mean-value formula on expanding balls then gives zero. Thus allowing infinite volume would admit the whole space as well. In the scaling-limit question the proposed finite measure already requires a finite-volume support.
@@ -244,68 +1538,68 @@ We use the finite-volume convention in \href{https://github.com/OpenRSI-Foundati
 \section{A radial comparison and construction}
 
 Choose \(a>0\) with \(A\subset B(0,a)\), write \(b=a\rho^{-1/d}\), and take a larger ball \(D=B(0,2b)\). For \(r=|x|<b\) define
-\begin{equation*}
- W(x)=2\int_r^b s^{1-d}\big(\min(s,a)^d-\rho s^d\big)\,ds,
+\[
+W(x)=2\int_r^b s^{1-d}\big(\min(s,a)^d-\rho s^d\big)\,ds,
  \qquad W(x)=0\quad(r\ge b).
-\end{equation*}
+\]
 The integrand is nonnegative. The radial derivative is continuous and vanishes at \(0,b\). Differentiating \(r^{d-1}W'(r)\) gives
-\begin{equation*}
-                    LW=\mathbf1_{B(0,a)}-\rho\mathbf1_{B(0,b)}
-\end{equation*}
+\[
+LW=\mathbf1_{B(0,a)}-\rho\mathbf1_{B(0,b)}
+\]
 with no surface term at \(a\) or \(b\).
 
 For \(\delta>0\) put \(h_\delta(s)=\min(1,\max(0,s/\delta))\) and \(H_\delta(s)=\int_0^s h_\delta(t)\,dt\). Minimize over \(H^1_0(D)\) the functional
-\begin{equation*}
-      \int_D\left(\frac{|\nabla v|^2}{4d}
+\[
+\int_D\left(\frac{|\nabla v|^2}{4d}
                       -\mathbf1_A v+\rho H_\delta(v)\right)dx .
-\end{equation*}
-It is bounded below and coercive by Poincaré's inequality. Convexity of \(H_\delta\) and the parallelogram identity bound the squared gradient norm of the difference of two competitors, divided by \(16d\), by the average of their energies minus the energy of their midpoint. Hence a minimizing sequence is Cauchy. The functional is continuous in this norm since \(H_\delta\) is 1-Lipschitz. The unique minimizer satisfies
-\begin{equation*}
-                         Lu_\delta=\mathbf1_A-\rho h_\delta(u_\delta).
-\end{equation*}
+\]
+It is bounded below and coercive by Poincar\'e's inequality. Convexity of \(H_\delta\) and the parallelogram identity bound the squared gradient norm of the difference of two competitors, divided by \(16d\), by the average of their energies minus the energy of their midpoint. Hence a minimizing sequence is Cauchy. The functional is continuous in this norm since \(H_\delta\) is 1-Lipschitz. The unique minimizer satisfies
+\[
+Lu_\delta=\mathbf1_A-\rho h_\delta(u_\delta).
+\]
 Testing with the negative part gives \(u_\delta\ge0\). On \(\{u_\delta>W+\delta\}\) the absorption equals \(\rho\), so \(L(u_\delta-W)\le0\) there. Testing the difference with \((u_\delta-W-\delta)_+\in H^1_0(D)\) proves \(u_\delta\le W+\delta\). Also \(u_{\delta'}\le u_\delta\) when \(0<\delta'<\delta\). Indeed on \(\{u_{\delta'}>u_\delta\}\) we have \(h_{\delta'}(u_{\delta'})\ge h_\delta(u_\delta)\), and the same positive-part test applies.
 
 Take \(\delta=1/k\downarrow0\). The decreasing limit \(u\) exists almost everywhere and in \(L^2(D)\) by domination. Pass to a weak \(L^2(D)\) subsequential limit \(h\) of \(h_\delta(u_\delta)\). Then \(0\le h\le1\), and \(h=1\) almost everywhere on \(\{u>0\}\) by bounded convergence there. In distributions on \(D\),
-\begin{equation}
-              0\le u\le W,\qquad Lu=g=\mathbf1_A-\rho h.            \tag{3}
-\end{equation}
+\[
+0\le u\le W,\qquad Lu=g=\mathbf1_A-\rho h.            \tag{3}
+\]
 The function \(u\) vanishes in a neighborhood of \(\partial D\), so extending \(u,g\) by zero gives the same equation on all of \(\mathbb R^d\).
 
 \section{A gradient estimate and the contact set}
 
 Let \(\omega_d\) be the volume of the unit ball. A fundamental solution \(LF=\delta_0\) is
-\begin{equation*}
- F(z)=
+\[
+F(z)=
  \begin{cases}
    -|z|,&d=1,\\
    -(2/\pi)\log |z|,&d=2,\\
    2|z|^{2-d}/((d-2)\omega_d),&d\ge3 .
  \end{cases}
-\end{equation*}
+\]
 This follows by the radial flux through a sphere, or the derivative jump in one dimension. Both \(F\) and its weak gradient are locally integrable. Thus \(F*g\) is \(C^1\) for bounded compactly supported \(g\), by continuity of translations in local \(L^1\). The difference \(u-F*g\) is distributionally harmonic and has a smooth harmonic representative. This last fact also follows by mollifying and applying the mean-value formula with a fixed smooth radial averaging kernel on each smaller ball. Use the resulting \(C^1\) representative of \(u\). The bounds in (3) hold everywhere.
 
 If \(x\in A\), take a ball \(B(x,r)\) compactly in \(A\). There \(Lu\ge1-\rho\). Comparison with \((1-\rho)(r^2-|\,\cdot-x|^2)\) gives \(u(x)\ge(1-\rho)r^2>0\), by testing the positive part of the barrier minus \(u\). Thus \(A\subset\Omega\).
 
 We next prove
-\begin{equation}
-                             |\nabla u|^2\le C_d u.                \tag{4}
-\end{equation}
+\[
+|\nabla u|^2\le C_d u.                \tag{4}
+\]
 For a ball \(B(x,r)\), put
-\begin{equation*}
- p(y)=\int_{B(x,r)} r^{2-d} F((y-z)/r)\,g(z)\,dz .
-\end{equation*}
+\[
+p(y)=\int_{B(x,r)} r^{2-d} F((y-z)/r)\,g(z)\,dz .
+\]
 This normalization also removes the additive logarithm of \(r\) in dimension two. On the ball \(Lp=g\), \(|p|\le C_d r^2\) and \(|\nabla p|\le C_d r\), by scaling and \(|g|\le1\). Therefore \(H=u-p+C_dr^2\) is a nonnegative harmonic function there for a suitable constant. Differentiating its ball average at the center and applying the sphere mean formula gives \(|\nabla H(x)|\le 2d H(x)/r\), using radius \(r/2\). Hence
-\begin{equation*}
-                     |\nabla u(x)|\le C_d\big(r+u(x)/r\big).
-\end{equation*}
+\[
+|\nabla u(x)|\le C_d\big(r+u(x)/r\big).
+\]
 Take \(r=\sqrt{u(x)}\) for \(u(x)>0\). At a zero the gradient vanishes by nonnegativity. This proves (4).
 
 Choose smooth nondecreasing functions \(\phi_\delta\) which vanish on \((-\infty,\delta]\), with \(0\le\phi_\delta'\le1\), \(\phi_\delta'=1\) on \([2\delta,\infty)\), and \(|\phi_\delta''|\le C/\delta\). Put \(q_\delta=\phi_\delta(u)\). It is nonnegative with compact support in \(\Omega\), and
-\begin{equation}
- L q_\delta
+\[
+L q_\delta
        =\phi_\delta'(u)\,g
             -\frac{1}{2d}\phi_\delta''(u)|\nabla u|^2.              \tag{5}
-\end{equation}
+\]
 For example, test (3) against \(\phi_\delta'(u)\) times a smooth compactly supported function. The second term in (5) is bounded uniformly by (4) and is supported where \(\delta\le u\le2\delta\). It converges pointwise to zero. Thus \(Lq_\delta\) is uniformly bounded and tends almost everywhere to \(\mathbf1_\Omega g\). Since \(q_\delta\to u\) uniformly, the same distributional limit equals \(g\). This proves \(g=0\) almost everywhere on the contact set. Together with (3) and \(A\subset\Omega\) this gives (1). Integrating (1) against a smooth cutoff identically one near the support yields the mass identity of (2).
 
 \section{Signed superharmonic tests}
@@ -313,34 +1607,34 @@ For example, test (3) against \(\phi_\delta'(u)\) times a smooth compactly suppo
 For an integrable superharmonic \(v\) on \(\Omega\), \(Lv\) is a positive distribution there. Indeed multiply the spherical mean inequality by a nonnegative smooth compactly supported test, transfer the average to the test by symmetry, divide by the squared radius, and pass to zero. The Taylor limit on the test is \(L\).
 
 Fix \(\delta>0\) and convolve \(q_\delta\) with a nonnegative smooth approximate identity supported in a sufficiently small ball. The result is a nonnegative test supported compactly in \(\Omega\). Pairing with \(Lv\) and transferring \(L\) gives a nonnegative integral against \(v\). The mollified \(Lq_\delta\) converge almost everywhere to \(Lq_\delta\) and are bounded by its essential supremum. Dominated convergence gives
-\begin{equation*}
-                       \int_\Omega v Lq_\delta\,dx\ge0.
-\end{equation*}
+\[
+\int_\Omega v Lq_\delta\,dx\ge0.
+\]
 By the uniform bound in (5), another application of dominated convergence against \(|v|\) proves \(\int_\Omega v g\,dx\ge0\), exactly (2). This argument requires neither boundary values of \(v\) nor any assumption about the measure of \(\partial\Omega\).
 
 \section{Uniqueness among finite-volume competitors}
 
 Suppose \(E\) is open of finite volume, contains \(A\) up to a null set, and satisfies (2) with \(E\) in place of \(\Omega\). The tests \(1,-1\) give \(\rho|E|=|A|\). Set \(f=\mathbf1_A-\rho\mathbf1_E\). To allow unbounded \(E\), choose \(z_0\notin E\) and put
-\begin{equation}
-              U(x)=\int_{\mathbb R^d}
+\[
+U(x)=\int_{\mathbb R^d}
                    [F(x-y)-F(z_0-y)] f(y)\,dy .                    \tag{6}
-\end{equation}
+\]
 For fixed \(x\) the kernel difference is bounded at infinity, including in dimensions one and two. The singularities are locally integrable. Indeed \(U\) is globally Lipschitz. The integral of \(|\nabla F(x-y)|\,|f(y)|\) is bounded uniformly in \(x\) by \(C_d(\|f\|_\infty+\|f\|_1)\), splitting at distance one. Integration along segments and Fubini give the claim, ignoring the null set on the segment for \(d\ge2\). In dimension one \(F\) is Lipschitz directly. We have \(LU=f\) distributionally by testing (6) on compact sets.
 
 For fixed \(x\), the kernel difference as a function of \(y\) is integrable and superharmonic on \(E\), since \(z_0\) lies outside. If finite-valued tests are desired, mollify the first kernel with a smooth radial probability supported in a small ball. This leaves it unchanged away from the pole's neighborhood by harmonicity and gives local \(L^1\) convergence there. The inequality implies \(U(x)\ge0\). For \(x\notin E\) the difference and its negative are harmonic on \(E\), so \(U(x)=0\).
 
 In fact \(E\) is bounded. Otherwise choose \(x\in E\) with \(|x|\) arbitrarily large and take \(r=|x|/2\) so that \(B(x,r)\) misses \(A\). The function
-\begin{equation*}
-                           U(y)-\rho|y-x|^2
-\end{equation*}
+\[
+U(y)-\rho|y-x|^2
+\]
 is harmonic on \(E\cap B(x,r)\) and continuous on its closure. On the part of the boundary outside \(E\) it is strictly negative since \(x\in E\). On the sphere it is negative for all sufficiently large \(|x|\), by the linear growth bound on \(U\). This contradicts the maximum principle at \(x\), where its value is nonnegative.
 
 Now \(U,u\) are compactly supported \(H^1\) functions. Their equations imply
-\begin{equation*}
- \frac1{2d}\int_{\mathbb R^d}|\nabla(U-u)|^2\,dx
+\[
+\frac1{2d}\int_{\mathbb R^d}|\nabla(U-u)|^2\,dx
       =-\rho\int_{\mathbb R^d}(\mathbf1_E-\mathbf1_\Omega)(U-u)\,dx
       \le0 .
-\end{equation*}
+\]
 Indeed \(U\) is nonnegative and zero off \(E\), and \(u\) is nonnegative and zero off \(\Omega\). Hence \(U=u\), and their equations give \(\mathbf1_E=\mathbf1_\Omega\) almost everywhere. Also \(\Omega\subset E\) pointwise. The same energy comparison between any two nonnegative compactly supported solutions of (1) proves uniqueness of \(u\).
 
 \section{The boundary under the assumption of PC-007377}
@@ -348,20 +1642,20 @@ Indeed \(U\) is nonnegative and zero off \(E\), and \(u\) is nonnegative and zer
 If \(|\partial A|=0\), then \(|\partial\Omega|=0\). Indeed (4) implies that \(\sqrt u\) is globally Lipschitz with a dimension-dependent constant \(M\), by first applying the gradient bound to \(\sqrt{u+\delta}\) and then letting \(\delta\downarrow0\).
 
 For \(y\in\partial\Omega\setminus\overline A\), choose \(0<r<\operatorname{dist}(y,A)\) and \(x\in\Omega\cap B(y,r/4)\). The function
-\begin{equation*}
-                         z\longmapsto u(z)-\rho|z-x|^2
-\end{equation*}
+\[
+z\longmapsto u(z)-\rho|z-x|^2
+\]
 is harmonic in \(\Omega\cap B(x,r/2)\). Its value at \(x\) is positive, whereas it is nonpositive on \(\partial\Omega\). By the maximum principle there is \(z\) on the sphere of radius \(r/2\) about \(x\) with \(u(z)\ge\rho r^2/4\). Thus \(B(z,cr)\subset\Omega\cap B(y,r)\) for \(c=\min(1/4,\sqrt\rho/(4M))\), taking \(M\ge1\). In particular \(y\) is not a density point of the boundary. By the Lebesgue density theorem these boundary points form a null set. The remaining part of \(\partial\Omega\) is contained in \(\partial A\) since \(A\subset\Omega\).
 
 \section{Two open representatives can differ at the origin}
 
 This matters for pointwise statements such as \href{https://arxiv.org/abs/2306.01698}{Conjecture 7 of arXiv:2306.01698}. Fix \(0<\rho<1\) in any dimension. For \(0\le a\le(1-\rho)^{1/d}\), let \(b=(a^d+\rho)^{1/d}\) and \(A_a=\{a<|x|<b\}\). Put
-\begin{equation*}
- U_a(r)=2\int_r^1 s^{1-d}
+\[
+U_a(r)=2\int_r^1 s^{1-d}
             \big(\min((s^d-a^d)_+,\rho)-\rho s^d\big)\,ds
                   \quad(0\le r<1)
-\end{equation*}
-and \(U_a(r)=0\) for \(r\ge1\). As in §1, the radial function \(x\mapsto U_a(|x|)\) is \(C^1\) and its image under \(L\) is \(\mathbf1_{A_a}-\rho\mathbf1_{B(0,1)}\). The integrand including the factor 2 has absolute value at most \(2s\). Thus \(U_a(0)\) is continuous in \(a\). At the left endpoint it is strictly positive. At the right endpoint the integrand is strictly negative on \(0<s<1\). Choose an interior \(a\) with \(U_a(0)=0\).
+\]
+and \(U_a(r)=0\) for \(r\ge1\). As in \S 1, the radial function \(x\mapsto U_a(|x|)\) is \(C^1\) and its image under \(L\) is \(\mathbf1_{A_a}-\rho\mathbf1_{B(0,1)}\). The integrand including the factor 2 has absolute value at most \(2s\). Thus \(U_a(0)\) is continuous in \(a\). At the left endpoint it is strictly positive. At the right endpoint the integrand is strictly negative on \(0<s<1\). Choose an interior \(a\) with \(U_a(0)=0\).
 
 For this \(a\), the bracket in the integral changes sign once inside \((0,1)\), from negative to positive at \(s_0=a/(1-\rho)^{1/d}\in(a,b)\). Hence \(U_a\) strictly increases from zero on \([0,s_0]\) and strictly decreases to zero on \([s_0,1]\). It solves (1) with \(\Omega=B(0,1)\setminus\{0\}\), since the missing point changes no distributional density. The whole ball \(E=B(0,1)\) also satisfies (2). Indeed any integrable superharmonic test on \(E\) restricts to such a test on \(\Omega\), with unchanged integral. Both representatives give the same limiting measure. Membership of the origin in the larger representative alone gives no positivity of the obstacle solution there.
 \end{document}
